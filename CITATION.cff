@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Chroma Casting Atelier: Local Fashion Pre-Production Colorimetry & Casting Brief Studio"
+message: "If you use this software or casting colorimetry framework, please cite it using the metadata below."
+type: software
+version: "2.0.0"
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/hobby-programmer-5000/casting-atelier"
+url: "https://hobby-programmer-5000.github.io/casting-atelier/"
+authors:
+  - alias: "hobby-programmer-5000"
+    email: "hobbyprogrammer5000@gmail.com"
+  - name: "Gemini 4 Neon (Antigravity)"
+keywords:
+  - fashion-casting
+  - colorimetry
+  - cielab
+  - ciede2000
+  - monk-skin-tone
+  - casting-brief
+  - pre-production
+  - art-direction

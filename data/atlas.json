@@ -1,0 +1,2075 @@
+{
+  "schema_version": "2.0.0",
+  "project": "Chroma Casting Atelier",
+  "seed_credit": {
+    "archive_repo": "https://github.com/hobby-programmer-5000/textured-gradient-models",
+    "original_inspiration": "Damir Sokolovsky (@heydamir), '20 textured gradients for your next project' (X, Dec 2, 2026)",
+    "original_url": "https://x.com/heydamir/status/2127852614994075657"
+  },
+  "legal_ethics": {
+    "fwa_note_en": "Fictional archetype reference only — contains zero real-person likenesses and generates zero AI digital replicas. Designed for NDA-safe local pre-production alignment in full respect of the New York Fashion Workers Act (NY Labor Law Art. 36, effective June 19, 2025).",
+    "fwa_note_ko": "100% 가상 아키타입 레퍼런스 전용 — 실존 인물 초상이나 AI 디지털 레플리카를 포함·생성하지 않습니다. 뉴욕 Fashion Workers Act(NY Labor Law Art. 36, 2025.06.19 발효)를 준수하는 NDA 안전 로컬 프리프로덕션 정렬 도구입니다."
+  },
+  "mst_scale": [
+    {
+      "level": 1,
+      "hex": "#f6ede4",
+      "band": "light",
+      "label_en": "MST 1 — Very Light / Porcelain",
+      "label_ko": "MST 1 — 극명도 / 포슬린",
+      "lab": {
+        "L": 94.2,
+        "a": 1.5,
+        "b": 5.4,
+        "C": 5.6,
+        "ita_deg": 83.0
+      }
+    },
+    {
+      "level": 2,
+      "hex": "#f3e7db",
+      "band": "light",
+      "label_en": "MST 2 — Light Ivory",
+      "label_ko": "MST 2 — 라이트 아이보리",
+      "lab": {
+        "L": 92.3,
+        "a": 2.1,
+        "b": 7.3,
+        "C": 7.6,
+        "ita_deg": 80.2
+      }
+    },
+    {
+      "level": 3,
+      "hex": "#f7ead0",
+      "band": "light",
+      "label_en": "MST 3 — Light Warm / Sand Ivory",
+      "label_ko": "MST 3 — 라이트 웜 아이보리",
+      "lab": {
+        "L": 93.1,
+        "a": 0.2,
+        "b": 14.2,
+        "C": 14.2,
+        "ita_deg": 71.7
+      }
+    },
+    {
+      "level": 4,
+      "hex": "#eadaba",
+      "band": "medium",
+      "label_en": "MST 4 — Light-Medium / Neutral Buff",
+      "label_ko": "MST 4 — 라이트 미디엄 / 뉴트럴 버프",
+      "lab": {
+        "L": 87.6,
+        "a": 0.5,
+        "b": 17.8,
+        "C": 17.8,
+        "ita_deg": 64.7
+      }
+    },
+    {
+      "level": 5,
+      "hex": "#d7bd96",
+      "band": "medium",
+      "label_en": "MST 5 — Medium Golden / Olive",
+      "label_ko": "MST 5 — 미디엄 골든 / 올리브",
+      "lab": {
+        "L": 77.9,
+        "a": 3.5,
+        "b": 23.1,
+        "C": 23.4,
+        "ita_deg": 50.3
+      }
+    },
+    {
+      "level": 6,
+      "hex": "#a07e56",
+      "band": "medium",
+      "label_en": "MST 6 — Medium-Tan / Bronze",
+      "label_ko": "MST 6 — 미디엄 탠 / 브론즈",
+      "lab": {
+        "L": 55.1,
+        "a": 7.8,
+        "b": 26.7,
+        "C": 27.9,
+        "ita_deg": 10.9
+      }
+    },
+    {
+      "level": 7,
+      "hex": "#825c43",
+      "band": "deep",
+      "label_en": "MST 7 — Tan-Deep / Chestnut",
+      "label_ko": "MST 7 — 탠 딥 / 체스트넛",
+      "lab": {
+        "L": 42.5,
+        "a": 12.3,
+        "b": 20.5,
+        "C": 23.9,
+        "ita_deg": -20.1
+      }
+    },
+    {
+      "level": 8,
+      "hex": "#604134",
+      "band": "deep",
+      "label_en": "MST 8 — Deep Espresso / Umber",
+      "label_ko": "MST 8 — 딥 에스프레소 / 엄버",
+      "lab": {
+        "L": 30.7,
+        "a": 11.7,
+        "b": 13.3,
+        "C": 17.7,
+        "ita_deg": -55.4
+      }
+    },
+    {
+      "level": 9,
+      "hex": "#3a312a",
+      "band": "deep",
+      "label_en": "MST 9 — Rich Ebony",
+      "label_ko": "MST 9 — 리치 에보니",
+      "lab": {
+        "L": 21.1,
+        "a": 2.7,
+        "b": 6.0,
+        "C": 6.5,
+        "ita_deg": -78.3
+      }
+    },
+    {
+      "level": 10,
+      "hex": "#292420",
+      "band": "deep",
+      "label_en": "MST 10 — Deepest Obsidian Ebony",
+      "label_ko": "MST 10 — 최심도 옵시디언 에보니",
+      "lab": {
+        "L": 14.6,
+        "a": 1.5,
+        "b": 3.5,
+        "C": 3.8,
+        "ita_deg": -84.3
+      }
+    }
+  ],
+  "archetypes": [
+    {
+      "id": "01",
+      "slug": "indigo_hour",
+      "title": "Indigo hour",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "runway",
+      "casting_category": "High-Fashion Print Editorial",
+      "height_cm": 177,
+      "height_imperial": "5'10\"",
+      "sample_frame": {
+        "en": "Linear Sample · EU 34–36 / US 2–4 / KR 44–55",
+        "ko": "리니어 샘플 · EU 34–36 / US 2–4 / KR 44–55"
+      },
+      "mst_range": [
+        2,
+        3
+      ],
+      "stops": [
+        "#23264F",
+        "#4B3D6B",
+        "#826B97",
+        "#DBA29E",
+        "#F4CD9E"
+      ],
+      "effect_seed": "hatching (period 11 px)",
+      "fabric_family": "twill_wool",
+      "cielab": {
+        "dL": 67.7,
+        "L_min": 17.0,
+        "L_max": 84.7,
+        "L_avg": 50.3,
+        "C_avg": 27.7,
+        "C_max": 30.1,
+        "b_avg": -6.4,
+        "b_span": 54.2,
+        "stops_lab": [
+          {
+            "L": 17.0,
+            "a": 12.0,
+            "b": -25.7,
+            "C": 28.4,
+            "ita_deg": -128.0
+          },
+          {
+            "L": 29.1,
+            "a": 17.2,
+            "b": -24.7,
+            "C": 30.1,
+            "ita_deg": -139.8
+          },
+          {
+            "L": 48.9,
+            "a": 18.0,
+            "b": -20.5,
+            "C": 27.3,
+            "ita_deg": -176.9
+          },
+          {
+            "L": 71.8,
+            "a": 20.5,
+            "b": 10.4,
+            "C": 23.0,
+            "ita_deg": 64.6
+          },
+          {
+            "L": 84.7,
+            "a": 7.3,
+            "b": 28.5,
+            "C": 29.5,
+            "ita_deg": 50.5
+          }
+        ],
+        "profile": "dark->light"
+      },
+      "body": "Linear elongated editorial frame with straight collarbones, long neck, narrow shoulders, lean poise",
+      "skin": "MST 2-3, cool-neutral ivory undertone, velvet semi-matte finish with subtle peach-satin highlight on upper cheekbones",
+      "face": "Oval-diamond bone structure, defined yet refined cheekbones, calm almond eyes, straight nose bridge, neat dusty-rose lips, sleek dark blue-black hair swept neatly back",
+      "texture_translation": "Fine diagonal-twill wool-silk draped couture top in indigo-to-muted-lavender, crisp diagonal Venetian-blind shadow lines echoing 11px engraving hatching, warm peach rim light",
+      "lighting_hmu": {
+        "en": "Key 5200K directional hard strobe through diagonal gobo (45°); warm 3400K peach rim fill; velvet semi-matte skin prep, dusty-rose satin lip, sleek swept-back hair.",
+        "ko": "5200K 사선 고보(45°) 디렉셔널 키라이트 + 3400K 피치 림 필; 벨벳 세미매트 피부 프렙, 더스티 로즈 새틴 립, 슬릭 백 헤어."
+      },
+      "movement": {
+        "en": "Measured editorial stillness with crisp collar-axis turns; clean three-quarter shoulder angles.",
+        "ko": "절제된 에디토리얼 정적 포즈와 선명한 쇄골 축 회전, 깔끔한 3/4 숄더 앵글."
+      },
+      "avoid": {
+        "en": "Avoid heavy golden self-tanner or high-gloss strobe bounce that flattens the indigo-to-peach thermal transition.",
+        "ko": "인디고→피치 온도 전이를 무너뜨리는 과도한 골든 태닝 톤이나 강한 글로시 스트로브 반사 주의."
+      },
+      "portrait_img": "assets/atlas/portraits/01_indigo_hour.jpg",
+      "fullbody_img": "assets/atlas/fullbody/01_indigo_hour_full.jpg"
+    },
+    {
+      "id": "02",
+      "slug": "cedar_smoke",
+      "title": "Cedar smoke",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "runway",
+      "casting_category": "Quiet-Luxury Runway & Editorial",
+      "height_cm": 179,
+      "height_imperial": "5'10\"",
+      "sample_frame": {
+        "en": "Sculptural Tall · EU 34–36 / US 2–4 / KR 44–55",
+        "ko": "조각적 장신 · EU 34–36 / US 2–4 / KR 44–55"
+      },
+      "mst_range": [
+        8,
+        8
+      ],
+      "stops": [
+        "#1E1A17",
+        "#3A312A",
+        "#605850",
+        "#A09487",
+        "#CFC6BA"
+      ],
+      "effect_seed": "flow lines (spacing 12 px)",
+      "fabric_family": "pleated_silk",
+      "cielab": {
+        "dL": 70.7,
+        "L_min": 9.6,
+        "L_max": 80.3,
+        "L_avg": 42.2,
+        "C_avg": 6.3,
+        "C_max": 8.7,
+        "b_avg": 6.0,
+        "b_span": 5.7,
+        "stops_lab": [
+          {
+            "L": 9.6,
+            "a": 1.3,
+            "b": 2.8,
+            "C": 3.1,
+            "ita_deg": -86.0
+          },
+          {
+            "L": 21.1,
+            "a": 2.7,
+            "b": 6.0,
+            "C": 6.5,
+            "ita_deg": -78.3
+          },
+          {
+            "L": 37.9,
+            "a": 1.7,
+            "b": 5.8,
+            "C": 6.1,
+            "ita_deg": -64.3
+          },
+          {
+            "L": 62.0,
+            "a": 2.2,
+            "b": 8.5,
+            "C": 8.7,
+            "ita_deg": 54.8
+          },
+          {
+            "L": 80.3,
+            "a": 1.1,
+            "b": 7.1,
+            "C": 7.2,
+            "ita_deg": 76.8
+          }
+        ],
+        "profile": "dark->light"
+      },
+      "body": "Sculptural elongated athletic-slim frame, poised straight shoulders, graceful defined back and arm line",
+      "skin": "MST 8, deep espresso with warm umber undertone, luminous silky-satin finish catching muted limestone highlights along bone planes",
+      "face": "Sculpted prominent cheekbones, clean refined jawline, serene deep dark-brown eyes, natural fuller cocoa-nude lips, neat short natural crop or sleek low bun",
+      "texture_translation": "Horizontal undulating micro-pleated raw silk garment shifting from espresso charcoal to smoky taupe and warm parchment stone, gentle drifting incense mist and subtle wavy contour lighting",
+      "lighting_hmu": {
+        "en": "Large diffused 4800K softbox + warm gold/champagne bounce (avoid cold white bounce to prevent ash/gray cast on MST 8); hydrated silky-satin skin prep, cocoa-nude lip.",
+        "ko": "대형 디퓨즈 4800K 소프트박스 + 웜 샴페인 반사판(MST 8 피부 백화·회색기 방지를 위해 차가운 화이트 바운스 회피); 실키 새틴 피부 프렙, 코코아 누드 립."
+      },
+      "movement": {
+        "en": "Unrushed quiet-luxury runway stride with long, fluid rib-cage posture allowing micro-pleats to catch shadow.",
+        "ko": "마이크로 플리츠가 그림자를 머금도록 느리고 유려한 콰이어트 럭셔리 런웨이 보폭."
+      },
+      "avoid": {
+        "en": "Avoid titanium-dioxide matte powder or cool 6500K direct on-axis flash that creates gray flashback on MST 8 skin.",
+        "ko": "MST 8 피부에 회색 플래시백을 유발하는 티타늄디옥사이드 매트 파우더와 6500K 직광 플래시 금지."
+      },
+      "portrait_img": "assets/atlas/portraits/02_cedar_smoke.jpg",
+      "fullbody_img": "assets/atlas/fullbody/02_cedar_smoke_full.jpg"
+    },
+    {
+      "id": "03",
+      "slug": "moon_haze",
+      "title": "Moon haze",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "beauty",
+      "casting_category": "High-Fashion Beauty & Cinematic Editorial",
+      "height_cm": 172,
+      "height_imperial": "5'8\"",
+      "sample_frame": {
+        "en": "Fine-Boned Editorial · EU 32–34 / US 0–2 / KR 44",
+        "ko": "섬세한 골격 · EU 32–34 / US 0–2 / KR 44"
+      },
+      "mst_range": [
+        1,
+        2
+      ],
+      "stops": [
+        "#3A404E",
+        "#A19D98",
+        "#E2DBC7",
+        "#747883",
+        "#232836"
+      ],
+      "effect_seed": "film grain (amount 5% lightness)",
+      "fabric_family": "sheer_chiffon",
+      "cielab": {
+        "dL": 71.3,
+        "L_min": 16.2,
+        "L_max": 87.5,
+        "L_avg": 49.2,
+        "C_avg": 8.0,
+        "C_max": 10.7,
+        "b_avg": -2.4,
+        "b_span": 20.5,
+        "stops_lab": [
+          {
+            "L": 27.1,
+            "a": 1.1,
+            "b": -9.3,
+            "C": 9.4,
+            "ita_deg": -112.0
+          },
+          {
+            "L": 64.9,
+            "a": 0.5,
+            "b": 3.1,
+            "C": 3.2,
+            "ita_deg": 78.2
+          },
+          {
+            "L": 87.5,
+            "a": -1.0,
+            "b": 10.7,
+            "C": 10.7,
+            "ita_deg": 74.1
+          },
+          {
+            "L": 50.4,
+            "a": 0.9,
+            "b": -6.5,
+            "C": 6.6,
+            "ita_deg": 176.2
+          },
+          {
+            "L": 16.2,
+            "a": 1.9,
+            "b": -9.8,
+            "C": 9.9,
+            "ita_deg": -106.1
+          }
+        ],
+        "profile": "arched/mid-glow"
+      },
+      "body": "Delicate ethereal dancer build, fine bone structure, sloping soft shoulders, slender neck and wrists",
+      "skin": "MST 1-2, translucent neutral-cool porcelain, lit-from-within pearlescent dewy glow centered across cheek planes",
+      "face": "Soft heart-oval face, dreamy slightly heavy-lidded cool gray-hazel eyes, softly brushed natural brows, blurred taupe-rose lips, wispy ash-brown waves",
+      "texture_translation": "Layered translucent smoke-gray and warm cream silk chiffon, authentic 35mm analog film grain texture, luminous cream moonlight halo illuminating center frame between deep slate shadows",
+      "lighting_hmu": {
+        "en": "Centered soft beauty dish behind translucent scrim (4400K cream core) + deep negative fill on outer edges; pearlescent dewy skin, blurred taupe-rose lip, wispy ash waves.",
+        "ko": "중앙 4400K 크림 톤 뷰티디시 + 좌우 강한 네거티브 필(아치형 명도 재현); 펄리 듀이 피부, 블러드 토프 로즈 립, 가벼운 애시 웨이브."
+      },
+      "movement": {
+        "en": "Micro-tilt chin angles and relaxed breathy stillness built for 85mm–105mm tight beauty framing.",
+        "ko": "85~105mm 클로즈업 뷰티 프레이밍에 맞춘 미세한 턱 각도 변화와 부드러운 정적 호흡."
+      },
+      "avoid": {
+        "en": "Avoid sharp graphic eyeliner or heavy bronzer that breaks the low-chroma (C_avg 8.0) silver-halide dream mood.",
+        "ko": "저채도(C_avg 8.0) 필름 그레인 무드를 깨뜨리는 굵은 그래픽 아이라인이나 진한 브론저 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/03_moon_haze.jpg",
+      "fullbody_img": "assets/atlas/fullbody/03_moon_haze_full.jpg"
+    },
+    {
+      "id": "04",
+      "slug": "kyoto_dusk",
+      "title": "Kyoto dusk",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "avant",
+      "casting_category": "Avant-Garde High-Fashion Runway",
+      "height_cm": 178,
+      "height_imperial": "5'10\"",
+      "sample_frame": {
+        "en": "Sharp Runway Linear · EU 34–36 / US 2–4 / KR 44–55",
+        "ko": "샤프 런웨이 리니어 · EU 34–36 / US 2–4 / KR 44–55"
+      },
+      "mst_range": [
+        3,
+        4
+      ],
+      "stops": [
+        "#0A1633",
+        "#1E3D6B",
+        "#8294A6",
+        "#E8AE7E",
+        "#E86C27"
+      ],
+      "effect_seed": "digits (cell 10 px)",
+      "fabric_family": "technical_mesh",
+      "cielab": {
+        "dL": 67.5,
+        "L_min": 7.9,
+        "L_max": 75.4,
+        "L_avg": 45.9,
+        "C_avg": 34.7,
+        "C_max": 73.0,
+        "b_avg": 5.6,
+        "b_span": 88.2,
+        "stops_lab": [
+          {
+            "L": 7.9,
+            "a": 6.8,
+            "b": -20.8,
+            "C": 21.9,
+            "ita_deg": -116.3
+          },
+          {
+            "L": 25.8,
+            "a": 5.4,
+            "b": -30.2,
+            "C": 30.7,
+            "ita_deg": -141.3
+          },
+          {
+            "L": 60.5,
+            "a": -2.4,
+            "b": -11.6,
+            "C": 11.8,
+            "ita_deg": 137.8
+          },
+          {
+            "L": 75.4,
+            "a": 15.4,
+            "b": 32.8,
+            "C": 36.3,
+            "ita_deg": 37.7
+          },
+          {
+            "L": 59.9,
+            "a": 44.3,
+            "b": 58.0,
+            "C": 73.0,
+            "ita_deg": 9.7
+          }
+        ],
+        "profile": "peak @ 75%->deep"
+      },
+      "body": "Sharp linear high-fashion runway silhouette, crisp angular shoulders, long limbs",
+      "skin": "MST 3-4, clear neutral-warm East Asian ivory, glass-satin editorial finish sharply reflecting cobalt and sunset-orange light",
+      "face": "High-contrast graphic East Asian features, sleek jet-black sharp bob with clean fringe, elongated upturned feline eyes, defined cheekbones, crisp burnt-tangerine matte lip",
+      "texture_translation": "Architectural midnight-navy technical micro-grid mesh coat layered over vivid sunset-orange silk, dramatic split studio gel lighting (deep cobalt left, blazing apricot-orange right) with subtle luminous digital-grid backdrop haze",
+      "lighting_hmu": {
+        "en": "Hard split studio gels: deep cobalt CTB key camera-left + saturated CTO sunset-orange kicker camera-right; glass-satin base, crisp burnt-tangerine matte lip, razor-sharp bob.",
+        "ko": "강한 스플릿 젤 조명(좌측 딥 코발트 CTB + 우측 고채도 CTO 오렌지 키커); 글래스 새틴 베이스, 선명한 번트 탠저린 매트 립, 샤프 보브."
+      },
+      "movement": {
+        "en": "Decisive graphic runway pivot with locked shoulder planes and high-contrast camera eye contact.",
+        "ko": "각진 어깨 평면을 고정한 강렬한 그래픽 피벗과 높은 시선 집중도."
+      },
+      "avoid": {
+        "en": "Avoid muted pink blush or diffused flat lighting; this palette relies on extreme b_span (88.2) thermal tension.",
+        "ko": "b_span 88.2의 극단적 냉온 대비가 핵심이므로 밋밋한 플랫 조명이나 흐린 핑크 블러셔 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/04_kyoto_dusk.jpg",
+      "fullbody_img": "assets/atlas/fullbody/04_kyoto_dusk_full.jpg"
+    },
+    {
+      "id": "05",
+      "slug": "harbor_dawn",
+      "title": "Harbor dawn",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "resort",
+      "casting_category": "Modern Luxury Editorial & Lookbook",
+      "height_cm": 175,
+      "height_imperial": "5'9\"",
+      "sample_frame": {
+        "en": "Natural Slim Lookbook · EU 36 / US 4 / KR 55",
+        "ko": "내추럴 슬림 룩북 · EU 36 / US 4 / KR 55"
+      },
+      "mst_range": [
+        2,
+        3
+      ],
+      "stops": [
+        "#0F1A2B",
+        "#263B53",
+        "#626B7D",
+        "#B28887",
+        "#D9A89E"
+      ],
+      "effect_seed": "ring halftone (cell 13 px)",
+      "fabric_family": "eyelet_wool",
+      "cielab": {
+        "dL": 63.9,
+        "L_min": 9.1,
+        "L_max": 73.0,
+        "L_avg": 42.4,
+        "C_avg": 15.8,
+        "C_max": 20.5,
+        "b_avg": -4.5,
+        "b_span": 29.2,
+        "stops_lab": [
+          {
+            "L": 9.1,
+            "a": 1.4,
+            "b": -13.0,
+            "C": 13.1,
+            "ita_deg": -107.6
+          },
+          {
+            "L": 24.2,
+            "a": -0.5,
+            "b": -17.1,
+            "C": 17.1,
+            "ita_deg": -123.5
+          },
+          {
+            "L": 45.1,
+            "a": 0.8,
+            "b": -11.1,
+            "C": 11.2,
+            "ita_deg": -156.1
+          },
+          {
+            "L": 60.6,
+            "a": 15.9,
+            "b": 6.7,
+            "C": 17.2,
+            "ita_deg": 57.6
+          },
+          {
+            "L": 73.0,
+            "a": 16.5,
+            "b": 12.1,
+            "C": 20.5,
+            "ita_deg": 62.3
+          }
+        ],
+        "profile": "dark->light"
+      },
+      "body": "Natural slim balanced proportions, understated linear posture with relaxed poise",
+      "skin": "MST 2-3, cool rosy-neutral undertone with delicate coastal dawn flush on cheeks, natural semi-matte fresh finish",
+      "face": "Subtly angular square-oval jawline, cool slate-blue/gray eyes, straight natural brows, muted dusty-rose lips, windswept ash-brown low ponytail",
+      "texture_translation": "Fine circular-eyelet perforated mesh overlay in dusty blush-rose over tailored deep harbor-navy wool coat, cool steel-blue morning mist shifting into muted coral dawn horizon",
+      "lighting_hmu": {
+        "en": "Cool-to-warm cross-daylight simulation (5600K cool steel fill + soft 4200K blush-dawn key); fresh semi-matte skin with light coastal cheek flush, low windswept ponytail.",
+        "ko": "5600K 스틸 쿨 필 + 4200K 블러시 던 키의 자연광 시뮬레이션; 맑은 세미매트 피부와 은은한 홍조, 자연스러운 로우 포니테일."
+      },
+      "movement": {
+        "en": "Relaxed modern lookbook walk with natural arm swing and candid mid-step pauses.",
+        "ko": "자연스러운 팔 스윙과 일상적인 스텝 멈춤이 살아있는 모던 룩북 워킹."
+      },
+      "avoid": {
+        "en": "Avoid over-sculpted heavy contouring or theatrical couture stiffness that fights understated daylight realism.",
+        "ko": "절제된 새벽 자연광 무드와 충돌하는 과한 컨투어링이나 연극적인 하이패션 과잉 포즈 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/05_harbor_dawn.jpg",
+      "fullbody_img": "assets/atlas/fullbody/05_harbor_dawn_full.jpg"
+    },
+    {
+      "id": "06",
+      "slug": "moss_light",
+      "title": "Moss light",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "runway",
+      "casting_category": "Couture & Fine-Art Editorial",
+      "height_cm": 180,
+      "height_imperial": "5'11\"",
+      "sample_frame": {
+        "en": "Statuesque Couture · EU 34 / US 2 / KR 44",
+        "ko": "조각적 꾸뛰르 · EU 34 / US 2 / KR 44"
+      },
+      "mst_range": [
+        1,
+        2
+      ],
+      "stops": [
+        "#DFE3D3",
+        "#A8B79C",
+        "#5D705D",
+        "#223225",
+        "#080D0A"
+      ],
+      "effect_seed": "engraving (layers 3 at 9 px)",
+      "fabric_family": "heavy_boucle",
+      "cielab": {
+        "dL": 86.2,
+        "L_min": 3.3,
+        "L_max": 89.5,
+        "L_avg": 45.9,
+        "C_avg": 10.3,
+        "C_max": 15.7,
+        "b_avg": 6.9,
+        "b_span": 11.3,
+        "stops_lab": [
+          {
+            "L": 89.5,
+            "a": -4.2,
+            "b": 7.3,
+            "C": 8.4,
+            "ita_deg": 79.5
+          },
+          {
+            "L": 72.6,
+            "a": -10.2,
+            "b": 12.0,
+            "C": 15.7,
+            "ita_deg": 62.1
+          },
+          {
+            "L": 45.2,
+            "a": -11.1,
+            "b": 8.2,
+            "C": 13.8,
+            "ita_deg": -30.1
+          },
+          {
+            "L": 19.0,
+            "a": -9.9,
+            "b": 6.2,
+            "C": 11.7,
+            "ita_deg": -78.7
+          },
+          {
+            "L": 3.3,
+            "a": -1.8,
+            "b": 0.7,
+            "C": 2.0,
+            "ita_deg": -89.1
+          }
+        ],
+        "profile": "light->dark"
+      },
+      "body": "Statuesque couture slender frame, narrow ribcage, elongated neck and limbs, painterly stillness",
+      "skin": "MST 1-2, pale cool-olive alabaster, velvety matte finish absorbing highlights for classical chiaroscuro depth",
+      "face": "Sculpted elongated diamond-oval face, deep-set sage-hazel eyes, refined narrow nose bridge, soft pale brows, muted dusty-nude lips, loosely braided dark ash-auburn hair",
+      "texture_translation": "Heavy cross-hatched raw sage-linen and deep pine-green bouclé sculptural coat echoing intaglio copperplate engraving, stark chiaroscuro top-left pale lichen light falling into pitch pine-black shadow",
+      "lighting_hmu": {
+        "en": "Single-source high-angle Rembrandt softbox camera-left + deep black flags camera-right for ΔL* 86.3 chiaroscuro; powdery velvet matte skin, pale brushed brows, loose dark braid.",
+        "ko": "ΔL* 86.3 명암비를 살리는 좌상단 단일 렘브란트 소프트박스 + 우측 블랙 플래그; 파우더리 벨벳 매트 피부, 옅은 브로우, 느슨한 브레이드."
+      },
+      "movement": {
+        "en": "Painterly three-quarter stillness with elongated neck angle holding heavy bouclé drapery cleanly.",
+        "ko": "무거운 부클레 드레이프를 정적으로 받아내는 회화적 3/4 측면 정지와 긴 목선 연출."
+      },
+      "avoid": {
+        "en": "Avoid dewy highlighter or dual fill lights that wash out the deep pine-black (L* 3.3) engraving shadows.",
+        "ko": "깊은 파인 블랙(L* 3.3) 동판화 음영을 날려버리는 광채 하이라이터나 양면 필라이트 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/06_moss_light.jpg",
+      "fullbody_img": "assets/atlas/fullbody/06_moss_light_full.jpg"
+    },
+    {
+      "id": "07",
+      "slug": "yuzu_grove",
+      "title": "Yuzu grove",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "resort",
+      "casting_category": "Resort Editorial & Contemporary Campaign",
+      "height_cm": 171,
+      "height_imperial": "5'7\"",
+      "sample_frame": {
+        "en": "Athletic Contemporary · EU 36–38 / US 4–6 / KR 55–66",
+        "ko": "애슬레틱 컨템포러리 · EU 36–38 / US 4–6 / KR 55–66"
+      },
+      "mst_range": [
+        4,
+        5
+      ],
+      "stops": [
+        "#F3EFD2",
+        "#E5DBA1",
+        "#CFC778",
+        "#99A454",
+        "#58653B"
+      ],
+      "effect_seed": "triangle dots (cell 10 px)",
+      "fabric_family": "woven_linen",
+      "cielab": {
+        "dL": 53.4,
+        "L_min": 40.7,
+        "L_max": 94.1,
+        "L_avg": 73.2,
+        "C_avg": 31.0,
+        "C_max": 43.0,
+        "b_avg": 29.4,
+        "b_span": 26.0,
+        "stops_lab": [
+          {
+            "L": 94.1,
+            "a": -3.4,
+            "b": 14.5,
+            "C": 14.9,
+            "ita_deg": 71.8
+          },
+          {
+            "L": 86.9,
+            "a": -5.3,
+            "b": 29.8,
+            "C": 30.3,
+            "ita_deg": 51.1
+          },
+          {
+            "L": 79.3,
+            "a": -8.4,
+            "b": 40.5,
+            "C": 41.3,
+            "ita_deg": 35.9
+          },
+          {
+            "L": 64.9,
+            "a": -16.1,
+            "b": 39.9,
+            "C": 43.0,
+            "ita_deg": 20.5
+          },
+          {
+            "L": 40.7,
+            "a": -12.8,
+            "b": 22.1,
+            "C": 25.6,
+            "ita_deg": -22.7
+          }
+        ],
+        "profile": "light->dark"
+      },
+      "body": "Toned athletic-slim build, lively balanced proportions, buoyant posture",
+      "skin": "MST 4-5, luminous warm golden-peach undertone with light natural sun freckles across nose bridge, fresh hydrated satin-dewy finish",
+      "face": "Radiant heart-oval face, bright expressive warm brown almond eyes, soft arched brows, sheer apricot-coral lips, sunlit warm chestnut layered bob",
+      "texture_translation": "Crisp geometric triangle-eyelet woven cotton-linen dress in yuzu cream, butter yellow, and grove olive, dappled citrus-grove sunlit shadows casting subtle geometric light patterns",
+      "lighting_hmu": {
+        "en": "Bright 5200K sun-dappled key through botanical cucoloris + crisp white bounce; hydrated satin-dewy skin preserving natural nose freckles, sheer apricot-coral lip.",
+        "ko": "보태니컬 쿠콜로리스(나뭇잎 그림자)를 통과한 5200K 자연광 키 + 화이트 바운스; 자연 주근깨를 살린 촉촉한 새틴 피부, 시어 애프리콧 립."
+      },
+      "movement": {
+        "en": "Buoyant over-the-shoulder glance and agile resort motion; warm expressive micro-smile for campaign versatility.",
+        "ko": "경쾌한 어깨 너머 시선과 활기 있는 리조트 무브먼트, 캠페인 활용도 높은 자연스러운 미소."
+      },
+      "avoid": {
+        "en": "Avoid cool ash foundation undertones that turn sallow or muddy next to high-yellow yuzu (b_avg +29.4).",
+        "ko": "강한 황색기(b_avg +29.4) 옆에서 칙칙하게 뜨는 쿨 애시 톤 파운데이션 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/07_yuzu_grove.jpg",
+      "fullbody_img": "assets/atlas/fullbody/07_yuzu_grove_full.jpg"
+    },
+    {
+      "id": "08",
+      "slug": "aurora_field",
+      "title": "Aurora field",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "avant",
+      "casting_category": "Futuristic Tech-Editorial & Runway",
+      "height_cm": 178,
+      "height_imperial": "5'10\"",
+      "sample_frame": {
+        "en": "Androgynous Linear · EU 34–36 / US 2–4 / KR 44–55",
+        "ko": "앤드로지너스 리니어 · EU 34–36 / US 2–4 / KR 44–55"
+      },
+      "mst_range": [
+        1,
+        2
+      ],
+      "stops": [
+        "#8AAEDB",
+        "#98C79F",
+        "#4D7F4D",
+        "#0F271A",
+        "#050807"
+      ],
+      "effect_seed": "LED matrix (pitch 13 px)",
+      "fabric_family": "technical_organza",
+      "cielab": {
+        "dL": 74.1,
+        "L_min": 2.0,
+        "L_max": 76.1,
+        "L_avg": 42.0,
+        "C_avg": 21.1,
+        "C_max": 35.5,
+        "b_avg": 3.3,
+        "b_span": 48.6,
+        "stops_lab": [
+          {
+            "L": 70.0,
+            "a": -1.2,
+            "b": -26.6,
+            "C": 26.6,
+            "ita_deg": 143.0
+          },
+          {
+            "L": 76.1,
+            "a": -23.4,
+            "b": 15.1,
+            "C": 27.8,
+            "ita_deg": 59.9
+          },
+          {
+            "L": 48.6,
+            "a": -27.8,
+            "b": 22.0,
+            "C": 35.5,
+            "ita_deg": -3.6
+          },
+          {
+            "L": 13.4,
+            "a": -13.3,
+            "b": 5.8,
+            "C": 14.5,
+            "ita_deg": -81.0
+          },
+          {
+            "L": 2.0,
+            "a": -0.9,
+            "b": 0.1,
+            "C": 0.9,
+            "ita_deg": -89.9
+          }
+        ],
+        "profile": "peak @ 25%->dark"
+      },
+      "body": "Androgynous linear high-fashion silhouette, slender sharp collarbones and elongated joints",
+      "skin": "MST 1-2, ultra-cool translucent porcelain with faint iridescent mint-blue sheen along high cheekbones, cool glass-satin finish",
+      "face": "Otherworldly editorial face with wide-set cool eyes, sharp cheekbones, delicate pointed chin, sleek platinum-ice hair swept back, cool muted nude lips",
+      "texture_translation": "Iridescent deep forest-black technical organza and structured nylon coat, softly blurred luminous periwinkle-blue to aurora-mint LED dot matrix light wall in dark background",
+      "lighting_hmu": {
+        "en": "Cool 6200K crisp frontal beauty ring + specular cyan-mint rim separating silhouette from backlit LED bokeh wall; cool glass-satin cheek sheen, bleached/icy slicked hair.",
+        "ko": "6200K 쿨 프런탈 라이트 + 백라이트 LED 보케 벽면과 윤곽을 분리하는 시안-민트 림라이트; 쿨 글래스 새틴 치크, 슬릭 플래티넘 헤어."
+      },
+      "movement": {
+        "en": "Precision robotic-minimalist runway line with sharp joint geometry and cool detached gaze.",
+        "ko": "관절 선이 또렷하게 드러나는 미니멀·퓨처리스틱 런웨이 워킹과 차가운 시선 처리."
+      },
+      "avoid": {
+        "en": "Avoid warm terracotta blush or soft romantic curls that clash with the 13 px LED matrix tech syntax.",
+        "ko": "13 px LED 매트릭스 테크 무드와 충돌하는 따뜻한 테라코타 블러셔나 로맨틱 웨이브 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/08_aurora_field.jpg",
+      "fullbody_img": "assets/atlas/fullbody/08_aurora_field_full.jpg"
+    },
+    {
+      "id": "09",
+      "slug": "sage_horizon",
+      "title": "Sage horizon",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "resort",
+      "casting_category": "Minimal Luxury & Contemporary Editorial",
+      "height_cm": 176,
+      "height_imperial": "5'9\"",
+      "sample_frame": {
+        "en": "Modern Tailored · EU 36 / US 4 / KR 55",
+        "ko": "모던 테일러드 · EU 36 / US 4 / KR 55"
+      },
+      "mst_range": [
+        4,
+        4
+      ],
+      "stops": [
+        "#0E1A31",
+        "#2B4872",
+        "#7C9FC4",
+        "#9DB887",
+        "#6F8850"
+      ],
+      "effect_seed": "hex dots (pitch 13 px)",
+      "fabric_family": "structured_knit",
+      "cielab": {
+        "dL": 62.3,
+        "L_min": 9.4,
+        "L_max": 71.7,
+        "L_avg": 45.8,
+        "C_avg": 25.9,
+        "C_max": 33.3,
+        "b_avg": -3.6,
+        "b_span": 54.6,
+        "stops_lab": [
+          {
+            "L": 9.4,
+            "a": 3.6,
+            "b": -16.9,
+            "C": 17.3,
+            "ita_deg": -112.6
+          },
+          {
+            "L": 30.3,
+            "a": 3.3,
+            "b": -27.4,
+            "C": 27.6,
+            "ita_deg": -144.3
+          },
+          {
+            "L": 64.2,
+            "a": -2.8,
+            "b": -22.9,
+            "C": 23.0,
+            "ita_deg": 148.1
+          },
+          {
+            "L": 71.7,
+            "a": -18.2,
+            "b": 21.9,
+            "C": 28.5,
+            "ita_deg": 44.7
+          },
+          {
+            "L": 53.6,
+            "a": -19.2,
+            "b": 27.2,
+            "C": 33.3,
+            "ita_deg": 7.5
+          }
+        ],
+        "profile": "peak @ 75%->mid"
+      },
+      "body": "Modern toned linear build, straight balanced shoulders, long clean leg line",
+      "skin": "MST 4, clean neutral-olive undertone balancing sky-cerulean and meadow-sage seamlessly, refined natural matte-satin finish",
+      "face": "Clean harmonious oval-square balance, clear steady dark-hazel eyes, straight well-groomed brows, natural MLBB nude lips, sleek low dark-brown bun",
+      "texture_translation": "Architectural hexagonal-honeycomb knit vest in misty sage green layered over crisp sky-blue poplin and deep midnight-navy tailored trousers, clean diffused horizon daylight",
+      "lighting_hmu": {
+        "en": "Clean 5500K open-shade daylight emulation with soft overhead book light; neutral matte-satin skin, straight groomed brows, MLBB lip, tight low bun.",
+        "ko": "부드러운 오버헤드 북라이트 기반 5500K 오픈 셰이드 자연광; 뉴트럴 매트-새틴 피부, 정돈된 일자 브로우, MLBB 립, 로우 번."
+      },
+      "movement": {
+        "en": "Grounded balanced posture with clean vertical tailoring lines built for e-commerce and minimal luxury lookbooks.",
+        "ko": "테일러링 수직선이 깨끗하게 떨어지는 안정적 스탠스와 정제된 룩북 포즈."
+      },
+      "avoid": {
+        "en": "Avoid extreme colored gels or overly glossy skin prep that disrupts clean sky-to-sage tonal clarity.",
+        "ko": "스카이-세이지 색채 명료도를 흐리는 강한 컬러 젤이나 과도한 유분 광택 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/09_sage_horizon.jpg",
+      "fullbody_img": "assets/atlas/fullbody/09_sage_horizon_full.jpg"
+    },
+    {
+      "id": "10",
+      "slug": "kelp_forest",
+      "title": "Kelp forest",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "runway",
+      "casting_category": "Architectural High-Fashion Editorial",
+      "height_cm": 181,
+      "height_imperial": "5'11\"",
+      "sample_frame": {
+        "en": "Tall Architectural Runway · EU 34–36 / US 2–4 / KR 44–55",
+        "ko": "장신 아키텍처 런웨이 · EU 34–36 / US 2–4 / KR 44–55"
+      },
+      "mst_range": [
+        5,
+        6
+      ],
+      "stops": [
+        "#0B130F",
+        "#15332F",
+        "#51664D",
+        "#A5A36E",
+        "#E3D7A4"
+      ],
+      "effect_seed": "fluted glass (rib 14 px)",
+      "fabric_family": "ribbed_silk",
+      "cielab": {
+        "dL": 80.6,
+        "L_min": 5.2,
+        "L_max": 85.8,
+        "L_avg": 43.4,
+        "C_avg": 17.9,
+        "C_max": 28.9,
+        "b_avg": 13.3,
+        "b_span": 28.8,
+        "stops_lab": [
+          {
+            "L": 5.2,
+            "a": -3.5,
+            "b": 1.2,
+            "C": 3.7,
+            "ita_deg": -88.5
+          },
+          {
+            "L": 18.9,
+            "a": -12.4,
+            "b": -0.9,
+            "C": 12.4,
+            "ita_deg": -91.7
+          },
+          {
+            "L": 40.9,
+            "a": -13.2,
+            "b": 11.6,
+            "C": 17.6,
+            "ita_deg": -38.2
+          },
+          {
+            "L": 66.0,
+            "a": -7.7,
+            "b": 27.9,
+            "C": 28.9,
+            "ita_deg": 29.9
+          },
+          {
+            "L": 85.8,
+            "a": -3.6,
+            "b": 26.7,
+            "C": 27.0,
+            "ita_deg": 53.3
+          }
+        ],
+        "profile": "dark->light"
+      },
+      "body": "Tallest vertical-line runway silhouette, statuesque narrow torso, exceptionally long neck and limbs",
+      "skin": "MST 5-6, rich warm olive-golden bronze undertone, damp satin sheen echoing submerged kelp sheen",
+      "face": "Elongated sculpted bone structure, high cheekbones, deep calm dark eyes, sculpted full lips in muted bronze-nude, slicked wet-look dark espresso hair",
+      "texture_translation": "Vertical fine-ribbed dark-marine-teal to sandy-gold silk column dress, architectural fluted reeded glass panels partially framing the edges creating crisp vertical light refraction",
+      "lighting_hmu": {
+        "en": "Vertical strip-box side keys (5000K) refracted past reeded fluted glass panels + warm sand kicker at lower hem; damp satin olive-bronze skin prep, wet-look slicked espresso hair.",
+        "ko": "플루티드 글라스 패널을 스치는 수직 스트립박스(5000K) 사이드 키 + 하단 웜 샌드 키커; 댐프 새틴 피부 프렙, 웨트 룩 슬릭 헤어."
+      },
+      "movement": {
+        "en": "Elongated vertical column poise with unhurried turns that accentuate rib-knit refraction and 181 cm stature.",
+        "ko": "181 cm 수직 실루엣과 리브 니트 굴절감을 살리는 길고 안정적인 컬럼 포즈."
+      },
+      "avoid": {
+        "en": "Avoid flat wide umbrellas that erase vertical specular rib highlights on silk and skin.",
+        "ko": "실크와 피부 위의 수직 하이라이트를 지워버리는 넓은 평면 엄브렐러 조명 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/10_kelp_forest.jpg",
+      "fullbody_img": "assets/atlas/fullbody/10_kelp_forest_full.jpg"
+    },
+    {
+      "id": "11",
+      "slug": "low_tide",
+      "title": "Low tide",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "resort",
+      "casting_category": "Fluid Movement & Resort-Avant-Garde Editorial",
+      "height_cm": 177,
+      "height_imperial": "5'10\"",
+      "sample_frame": {
+        "en": "Fluid Elongated · EU 34–36 / US 2–4 / KR 44–55",
+        "ko": "플루이드 롱라인 · EU 34–36 / US 2–4 / KR 44–55"
+      },
+      "mst_range": [
+        3,
+        3
+      ],
+      "stops": [
+        "#C8D5C7",
+        "#86B1AC",
+        "#3E767E",
+        "#173C4A",
+        "#0A1A24"
+      ],
+      "effect_seed": "wave lines (pitch 14 px)",
+      "fabric_family": "bias_silk",
+      "cielab": {
+        "dL": 75.6,
+        "L_min": 8.4,
+        "L_max": 84.0,
+        "L_avg": 46.2,
+        "C_avg": 13.5,
+        "C_max": 19.0,
+        "b_avg": -5.6,
+        "b_span": 17.9,
+        "stops_lab": [
+          {
+            "L": 84.0,
+            "a": -7.0,
+            "b": 5.4,
+            "C": 8.8,
+            "ita_deg": 81.0
+          },
+          {
+            "L": 69.1,
+            "a": -15.4,
+            "b": -2.1,
+            "C": 15.6,
+            "ita_deg": 96.4
+          },
+          {
+            "L": 46.3,
+            "a": -16.1,
+            "b": -10.1,
+            "C": 19.0,
+            "ita_deg": -159.8
+          },
+          {
+            "L": 23.4,
+            "a": -8.1,
+            "b": -12.5,
+            "C": 14.9,
+            "ita_deg": -115.1
+          },
+          {
+            "L": 8.4,
+            "a": -2.9,
+            "b": -8.9,
+            "C": 9.4,
+            "ita_deg": -102.1
+          }
+        ],
+        "profile": "light->dark"
+      },
+      "body": "Fluid elongated swimmer-dancer build, lithe shoulders and supple continuous line",
+      "skin": "MST 3, cool-neutral mist-ivory undertone, sheer dewy water-mist finish across collarbones and cheeks",
+      "face": "Softly contoured oval face with cool contemplative gaze, sea-gray-green eyes, understated natural brows, translucent balm lips, damp beach-waved cool dark-brown hair",
+      "texture_translation": "Undulating bias-cut moiré silk dress in seafoam mist shifting into deep coastal teal and abyssal slate, gentle horizontal water-caustic ripple reflections across backdrop and shoulder",
+      "lighting_hmu": {
+        "en": "Cool 5800K soft key + water-tray specular projector throwing subtle caustic ripples across backdrop and collarbones; sheer dewy mist finish, damp beach-waved hair.",
+        "ko": "5800K 쿨 소프트 키 + 워터 트레이 커스틱 파문 반사; 쇄골 중심 시어 듀이 미스트 피니시, 촉촉한 비치 웨이브."
+      },
+      "movement": {
+        "en": "Continuous diagonal dancer-like motion letting bias-cut silk swing fluidly mid-frame.",
+        "ko": "바이어스 컷 실크가 자연스럽게 흐르도록 끊김 없는 대각선 댄서형 무브먼트."
+      },
+      "avoid": {
+        "en": "Avoid rigid architectural blocking or heavy matte powder that contradicts aquatic transparency.",
+        "ko": "수면 투명도와 어긋나는 경직된 각진 포즈나 두꺼운 매트 파우더 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/11_low_tide.jpg",
+      "fullbody_img": "assets/atlas/fullbody/11_low_tide_full.jpg"
+    },
+    {
+      "id": "12",
+      "slug": "fuji_morning",
+      "title": "Fuji morning",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "beauty",
+      "casting_category": "Beauty & Minimalist Couture Editorial",
+      "height_cm": 173,
+      "height_imperial": "5'8\"",
+      "sample_frame": {
+        "en": "Porcelain Minimal · EU 34 / US 2 / KR 44",
+        "ko": "포슬린 미니멀 · EU 34 / US 2 / KR 44"
+      },
+      "mst_range": [
+        2,
+        2
+      ],
+      "stops": [
+        "#F4EAE2",
+        "#ECC8B8",
+        "#C8B7BE",
+        "#7989A7",
+        "#3E5079"
+      ],
+      "effect_seed": "contour bands (band 5.5% lightness)",
+      "fabric_family": "tiered_organza",
+      "cielab": {
+        "dL": 59.0,
+        "L_min": 34.3,
+        "L_max": 93.3,
+        "L_avg": 68.7,
+        "C_avg": 14.6,
+        "C_max": 26.0,
+        "b_avg": -5.4,
+        "b_span": 38.2,
+        "stops_lab": [
+          {
+            "L": 93.3,
+            "a": 2.0,
+            "b": 5.1,
+            "C": 5.5,
+            "ita_deg": 83.3
+          },
+          {
+            "L": 83.2,
+            "a": 10.3,
+            "b": 12.7,
+            "C": 16.4,
+            "ita_deg": 69.0
+          },
+          {
+            "L": 76.0,
+            "a": 7.3,
+            "b": -1.4,
+            "C": 7.4,
+            "ita_deg": 93.0
+          },
+          {
+            "L": 56.8,
+            "a": 1.3,
+            "b": -17.8,
+            "C": 17.8,
+            "ita_deg": 159.0
+          },
+          {
+            "L": 34.3,
+            "a": 5.2,
+            "b": -25.5,
+            "C": 26.0,
+            "ita_deg": -148.3
+          }
+        ],
+        "profile": "light->dark"
+      },
+      "body": "Poised porcelain-minimal build, refined delicate shoulders, serene upright neck line",
+      "skin": "MST 2, luminous soft peach-pink neutral undertone, air-light silk-powder finish with zero harsh glare",
+      "face": "Gentle harmonious oval face, clear tranquil dark eyes, refined softly arched brows, soft peach-blush gradient lips, sleek low chignon in soft ink-black hair",
+      "texture_translation": "Tiered translucent organza layers stepped like topographic contour bands in dawn ivory, blush peach, misty lilac, and twilight indigo, serene diffused morning atmosphere",
+      "lighting_hmu": {
+        "en": "Ultra-soft wrap-around 5000K silk scrim light with gentle blush-dawn upper bounce; air-light silk-powder soft matte finish, diffused peach-blush gradient lip, low chignon.",
+        "ko": "부드러운 5000K 실크 스크림 랩어라운드 조명 + 은은한 새벽 피치 바운스; 가벼운 실크 파우더 매트, 그라데이션 피치 립, 로우 시뇽."
+      },
+      "movement": {
+        "en": "Serene front-facing symmetry and quiet stillness honoring stepped organza contour tiers.",
+        "ko": "오간자 등고선 레이어와 조화를 이루는 차분한 정면 대칭과 고요한 정지감."
+      },
+      "avoid": {
+        "en": "Avoid harsh direct Fresnel spots or overly saturated coral lips that overpower pastel L_max 93.3 delicacy.",
+        "ko": "L_max 93.3의 파스텔 섬세함을 덮어버리는 강한 직광 프레넬이나 과포화 코랄 립 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/12_fuji_morning.jpg",
+      "fullbody_img": "assets/atlas/fullbody/12_fuji_morning_full.jpg"
+    },
+    {
+      "id": "13",
+      "slug": "snow_country",
+      "title": "Snow country",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "avant",
+      "casting_category": "Minimalist Concept & High-Fashion Editorial",
+      "height_cm": 178,
+      "height_imperial": "5'10\"",
+      "sample_frame": {
+        "en": "Minimalist Architectural · EU 34–36 / US 2–4 / KR 44–55",
+        "ko": "미니멀 아키텍처 · EU 34–36 / US 2–4 / KR 44–55"
+      },
+      "mst_range": [
+        1,
+        1
+      ],
+      "stops": [
+        "#D2DADF",
+        "#C7CDD4",
+        "#9BA2AD",
+        "#5D606B",
+        "#252A32"
+      ],
+      "effect_seed": "ascii (ramp .:-=+*#%@)",
+      "fabric_family": "dense_boucle",
+      "cielab": {
+        "dL": 69.7,
+        "L_min": 16.9,
+        "L_max": 86.6,
+        "L_avg": 58.6,
+        "C_avg": 5.4,
+        "C_max": 6.8,
+        "b_avg": -5.3,
+        "b_span": 3.2,
+        "stops_lab": [
+          {
+            "L": 86.6,
+            "a": -1.8,
+            "b": -3.4,
+            "C": 3.8,
+            "ita_deg": 95.3
+          },
+          {
+            "L": 82.1,
+            "a": -0.7,
+            "b": -4.2,
+            "C": 4.2,
+            "ita_deg": 97.4
+          },
+          {
+            "L": 66.4,
+            "a": -0.3,
+            "b": -6.5,
+            "C": 6.5,
+            "ita_deg": 111.8
+          },
+          {
+            "L": 40.8,
+            "a": 1.3,
+            "b": -6.6,
+            "C": 6.8,
+            "ita_deg": -125.9
+          },
+          {
+            "L": 16.9,
+            "a": -0.0,
+            "b": -5.9,
+            "C": 5.9,
+            "ita_deg": -100.1
+          }
+        ],
+        "profile": "light->dark"
+      },
+      "body": "Crisp minimalist architectural frame, ultra-clean straight shoulders and narrow silhouette",
+      "skin": "MST 1, icy alabaster cool porcelain with zero yellow cast, clean refined satin-matte finish",
+      "face": "Razor-clean angular jawline and prominent cheekbones, stoic cool gray eyes, straight minimalist brows, sheer cool taupe-nude lips, sharp chin-length silver-ash bob",
+      "texture_translation": "Minimalist monochrome silver-ice to charcoal technical knit coat with fine micro-density woven pattern echoing ASCII tonal dithering, crisp north-facing winter studio skylight",
+      "lighting_hmu": {
+        "en": "Crisp north-facing winter skylight simulation (6500K large window diffusion) with clean concrete bounce; cool porcelain satin-matte base free of yellow tint, sheer taupe-nude lip.",
+        "ko": "북향 겨울 천창 6500K 대형 디퓨전 + 콘크리트 반사; 황색기를 뺀 쿨 포슬린 새틴 매트 베이스, 시어 토프 누드 립."
+      },
+      "movement": {
+        "en": "Stoic minimal stride with exact vertical spine alignment; zero theatrical gestures.",
+        "ko": "불필요한 제스처를 배제한 수직 정렬 스탠스와 정제된 미니멀 워킹."
+      },
+      "avoid": {
+        "en": "Avoid warm tungsten fill (3200K) or bronzer; this near-achromatic palette (C_avg 5.5, b_span 3.2) exposes color casts instantly.",
+        "ko": "거의 무채색(C_avg 5.5, b_span 3.2)이라 색 편차가 즉시 드러나므로 3200K 텅스텐 필이나 브론저 절대 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/13_snow_country.jpg",
+      "fullbody_img": "assets/atlas/fullbody/13_snow_country_full.jpg"
+    },
+    {
+      "id": "14",
+      "slug": "lantern_dusk",
+      "title": "Lantern dusk",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "beauty",
+      "casting_category": "Petite Beauty & Poetic Close-Up Editorial",
+      "height_cm": 168,
+      "height_imperial": "5'6\"",
+      "sample_frame": {
+        "en": "Petite Beauty · EU 32–34 / US 0–2 / KR 44 (164–170 cm)",
+        "ko": "쁘띠 뷰티 · EU 32–34 / US 0–2 / KR 44 (164–170 cm)"
+      },
+      "mst_range": [
+        3,
+        4
+      ],
+      "stops": [
+        "#26344F",
+        "#65637A",
+        "#C1AC9A",
+        "#BDA6A3",
+        "#8E939E"
+      ],
+      "effect_seed": "braille (dot pitch 7 px)",
+      "fabric_family": "dotted_tulle",
+      "cielab": {
+        "dL": 50.0,
+        "L_min": 21.7,
+        "L_max": 71.7,
+        "L_avg": 53.4,
+        "C_avg": 12.2,
+        "C_max": 18.6,
+        "b_avg": -4.1,
+        "b_span": 30.3,
+        "stops_lab": [
+          {
+            "L": 21.7,
+            "a": 2.9,
+            "b": -18.3,
+            "C": 18.6,
+            "ita_deg": -122.9
+          },
+          {
+            "L": 42.9,
+            "a": 5.9,
+            "b": -12.6,
+            "C": 13.9,
+            "ita_deg": -150.6
+          },
+          {
+            "L": 71.7,
+            "a": 4.7,
+            "b": 12.0,
+            "C": 12.9,
+            "ita_deg": 61.0
+          },
+          {
+            "L": 70.0,
+            "a": 7.9,
+            "b": 4.6,
+            "C": 9.1,
+            "ita_deg": 77.0
+          },
+          {
+            "L": 60.9,
+            "a": 0.5,
+            "b": -6.4,
+            "C": 6.4,
+            "ita_deg": 120.6
+          }
+        ],
+        "profile": "mid-peak (50%)"
+      },
+      "body": "Delicate petite-slim editorial build, refined collarbones, intimate graceful proportions",
+      "skin": "MST 3-4, warm neutral-honey ivory, glowing candlelit satin finish mimicking light through washi paper",
+      "face": "Intimate small oval face, expressive soft dark-brown eyes catching warm pinpoint highlights, gentle straight brows, rosy-beige satin lips, soft loosely pinned dark espresso updo",
+      "texture_translation": "Fine dotted Swiss tulle and micro-beaded sheer open-knit wrap echoing 7px braille dots, warm paper-lantern golden-beige glow cradling the face against muted evening slate-violet dusk",
+      "lighting_hmu": {
+        "en": "Warm 3200K paper-lantern China-ball key close to face + cool 5600K muted slate ambient backdrop; candlelit satin skin glow, crisp golden pinpoint eye catchlights, rosy-beige satin lip.",
+        "ko": "얼굴 가까이 배치한 3200K 한지 차이나볼 키라이트 + 5600K 저녁 슬레이트 배경광; 촛불 새틴 광채와 따뜻한 눈동자 캐치라이트, 로지 베이지 립."
+      },
+      "movement": {
+        "en": "Intimate eye-level camera engagement with delicate shoulder inclination for close beauty & jewelry cuts.",
+        "ko": "뷰티·주얼리 클로즈업에 맞춘 친밀한 아이레벨 응시와 섬세한 어깨 기울기."
+      },
+      "avoid": {
+        "en": "Avoid wide 24mm distortion or harsh overhead strobe that flattens the 50%-peak warm center aura.",
+        "ko": "중앙 50% 정점의 따뜻한 등불 아우라를 깨뜨리는 광각 왜곡이나 강한 탑 스트로브 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/14_lantern_dusk.jpg",
+      "fullbody_img": "assets/atlas/fullbody/14_lantern_dusk_full.jpg"
+    },
+    {
+      "id": "15",
+      "slug": "tottori_dunes",
+      "title": "Tottori dunes",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "resort",
+      "casting_category": "Sculptural Location & Resort-Luxury Editorial",
+      "height_cm": 176,
+      "height_imperial": "5'9\"",
+      "sample_frame": {
+        "en": "Athletic Location · EU 36–38 / US 4–6 / KR 55–66",
+        "ko": "애슬레틱 로케이션 · EU 36–38 / US 4–6 / KR 55–66"
+      },
+      "mst_range": [
+        6,
+        6
+      ],
+      "stops": [
+        "#1A2B4A",
+        "#476285",
+        "#B2B4AF",
+        "#CCA371",
+        "#A9733F"
+      ],
+      "effect_seed": "mezzotint (grain 4 px)",
+      "fabric_family": "brushed_suede",
+      "cielab": {
+        "dL": 55.3,
+        "L_min": 17.7,
+        "L_max": 73.0,
+        "L_avg": 50.8,
+        "C_avg": 24.0,
+        "C_max": 40.1,
+        "b_avg": 5.4,
+        "b_span": 59.5,
+        "stops_lab": [
+          {
+            "L": 17.7,
+            "a": 4.1,
+            "b": -21.4,
+            "C": 21.8,
+            "ita_deg": -123.5
+          },
+          {
+            "L": 40.8,
+            "a": 0.1,
+            "b": -22.6,
+            "C": 22.6,
+            "ita_deg": -157.9
+          },
+          {
+            "L": 73.0,
+            "a": -1.6,
+            "b": 2.3,
+            "C": 2.8,
+            "ita_deg": 84.3
+          },
+          {
+            "L": 69.6,
+            "a": 8.6,
+            "b": 31.7,
+            "C": 32.8,
+            "ita_deg": 31.8
+          },
+          {
+            "L": 53.0,
+            "a": 15.9,
+            "b": 36.9,
+            "C": 40.1,
+            "ita_deg": 4.7
+          }
+        ],
+        "profile": "mid-peak (50%)"
+      },
+      "body": "Athletic earthy strong-slim build, toned shoulders and grounded wind-resistant poise",
+      "skin": "MST 6, sun-warmed golden-bronze ochre undertone with real natural skin texture, dry velvety-matte finish with subtle sunlit sheen on cheekbones",
+      "face": "Strong natural bone structure, prominent cheekbones, straight nose, deep warm amber-brown gaze, full natural brows, matte terracotta-nude lips, wind-tousled voluminous dark chestnut hair",
+      "texture_translation": "Raw brushed suede and coarse unbleached ochre-sand linen coat over deep twilight-navy knit, tactile grainy fine-art mezzotint photographic print texture under coastal dusk light",
+      "lighting_hmu": {
+        "en": "Low golden-dusk directional key (3800K) balanced against deep coastal twilight blue fill (6500K); dry velvet-matte skin retaining real texture, matte terracotta-nude lip, wind-lifted chestnut hair.",
+        "ko": "낮은 3800K 석양 직사광 키 + 6500K 해안 황혼 블루 필; 피부결을 살린 드라이 벨벳 매트, 매트 테라코타 누드 립, 바람에 날리는 체스트넛 헤어."
+      },
+      "movement": {
+        "en": "Grounded wind-resistant location stance with confident stride across uneven outdoor terrain.",
+        "ko": "야외 해안·모래 지형과 바람 속에서도 중심이 흔들리지 않는 단단한 로케이션 스탠스."
+      },
+      "avoid": {
+        "en": "Avoid overly retouched plastic skin smoothing or glossy lip oils that fight 4 px dry mezzotint grain.",
+        "ko": "4 px 건조한 메조틴트 입자감과 충돌하는 과도한 피부 블러 리터칭이나 글로시 립 오일 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/15_tottori_dunes.jpg",
+      "fullbody_img": "assets/atlas/fullbody/15_tottori_dunes_full.jpg"
+    },
+    {
+      "id": "16",
+      "slug": "autumn_ridge",
+      "title": "Autumn ridge",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "resort",
+      "casting_category": "Heritage Luxury & Curvilinear Editorial",
+      "height_cm": 175,
+      "height_imperial": "5'9\"",
+      "sample_frame": {
+        "en": "Curvilinear Heritage · EU 38–42 / US 6–10 / KR 66–77",
+        "ko": "커빌리니어 헤리티지 · EU 38–42 / US 6–10 / KR 66–77"
+      },
+      "mst_range": [
+        5,
+        6
+      ],
+      "stops": [
+        "#24150F",
+        "#5D2F1C",
+        "#944E31",
+        "#C38D6C",
+        "#EAC08C"
+      ],
+      "effect_seed": "diamond dots (cell 13 px)",
+      "fabric_family": "quilted_leather",
+      "cielab": {
+        "dL": 71.7,
+        "L_min": 8.5,
+        "L_max": 80.2,
+        "L_avg": 43.6,
+        "C_avg": 28.3,
+        "C_max": 40.1,
+        "b_avg": 23.0,
+        "b_span": 25.3,
+        "stops_lab": [
+          {
+            "L": 8.5,
+            "a": 6.7,
+            "b": 6.5,
+            "C": 9.3,
+            "ita_deg": -81.2
+          },
+          {
+            "L": 25.1,
+            "a": 19.1,
+            "b": 21.3,
+            "C": 28.6,
+            "ita_deg": -49.4
+          },
+          {
+            "L": 41.2,
+            "a": 26.7,
+            "b": 29.9,
+            "C": 40.1,
+            "ita_deg": -16.4
+          },
+          {
+            "L": 63.1,
+            "a": 16.4,
+            "b": 25.7,
+            "C": 30.5,
+            "ita_deg": 27.1
+          },
+          {
+            "L": 80.2,
+            "a": 8.1,
+            "b": 31.8,
+            "C": 32.9,
+            "ita_deg": 43.5
+          }
+        ],
+        "profile": "dark->light"
+      },
+      "body": "Sculptural curvilinear hourglass editorial build, balanced rich proportions carrying heavy autumn textures with presence",
+      "skin": "MST 5-6, warm golden-caramel undertone, luminous golden-satin warmth",
+      "face": "Dimensional warm oval-heart face, plush warm-amber eyes with full lashes, sculpted cheeks, satin spiced-terracotta lips, voluminous warm chestnut-auburn curls",
+      "texture_translation": "Diamond-quilted burnt-sienna leather and argyle-patterned caramel cashmere knitwear echoing 45-degree diamond dots, bathed in deep golden-hour espresso-to-apricot sunlight",
+      "lighting_hmu": {
+        "en": "Warm 3600K golden-hour cross-key raking across quilted leather + amber reflector fill; luminous golden-satin skin warmth, spiced-terracotta satin lip, voluminous chestnut-auburn curls.",
+        "ko": "퀼팅 가죽 질감을 훑는 3600K 골든아워 사광 키 + 앰버 반사판 필; 따뜻한 골든 새틴 광채, 스파이스드 테라코타 립, 풍성한 오번 컬."
+      },
+      "movement": {
+        "en": "Commanding grounded turns showcasing structured leather weight and natural curvilinear drape.",
+        "ko": "중량감 있는 퀼팅 가죽과 입체적인 실루엣이 자연스럽게 살아나는 안정적 턴."
+      },
+      "avoid": {
+        "en": "Avoid cool fluorescent green-cyan spill that turns caramel-terracotta (b_avg +23.0) muddy.",
+        "ko": "캐러멜·테라코타(b_avg +23.0)를 탁하게 만드는 차가운 형광 그린·시안 누광 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/16_autumn_ridge.jpg",
+      "fullbody_img": "assets/atlas/fullbody/16_autumn_ridge_full.jpg"
+    },
+    {
+      "id": "17",
+      "slug": "persimmon_haze",
+      "title": "Persimmon haze",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "beauty",
+      "casting_category": "Contemporary Beauty & High-Key Print Editorial",
+      "height_cm": 170,
+      "height_imperial": "5'7\"",
+      "sample_frame": {
+        "en": "Contemporary Commercial-Editorial · EU 36 / US 4 / KR 55",
+        "ko": "컨템포러리 커머셜-에디토리얼 · EU 36 / US 4 / KR 55"
+      },
+      "mst_range": [
+        3,
+        4
+      ],
+      "stops": [
+        "#C4CCD3",
+        "#D3BEB8",
+        "#E0A68F",
+        "#E28B6D",
+        "#D45538"
+      ],
+      "effect_seed": "Bayer dither (matrix 8x8 at 5 px)",
+      "fabric_family": "basketweave_tweed",
+      "cielab": {
+        "dL": 28.9,
+        "L_min": 52.7,
+        "L_max": 81.6,
+        "L_avg": 70.4,
+        "C_avg": 29.4,
+        "C_max": 64.0,
+        "b_avg": 18.7,
+        "b_span": 46.3,
+        "stops_lab": [
+          {
+            "L": 81.6,
+            "a": -1.4,
+            "b": -4.4,
+            "C": 4.6,
+            "ita_deg": 98.0
+          },
+          {
+            "L": 78.5,
+            "a": 6.4,
+            "b": 5.7,
+            "C": 8.6,
+            "ita_deg": 78.6
+          },
+          {
+            "L": 73.0,
+            "a": 18.4,
+            "b": 20.3,
+            "C": 27.4,
+            "ita_deg": 48.5
+          },
+          {
+            "L": 66.3,
+            "a": 30.1,
+            "b": 30.0,
+            "C": 42.5,
+            "ita_deg": 28.5
+          },
+          {
+            "L": 52.7,
+            "a": 48.4,
+            "b": 41.9,
+            "C": 64.0,
+            "ita_deg": 3.7
+          }
+        ],
+        "profile": "light->dark"
+      },
+      "body": "Balanced modern commercial-editorial slim build, soft natural posture and warm presence",
+      "skin": "MST 3-4, bright warm peach-golden undertone with light freckles and warm blush, soft-focus peach-velvet glow finish",
+      "face": "Soft low-contrast oval face with approachable modern editorial charm, bright warm hazel eyes, soft chestnut brows, blurred persimmon-coral stained lips, warm honey-copper soft waves",
+      "texture_translation": "Micro-checkered basketweave tweed jacket in persimmon coral and dusty peach echoing 8x8 Bayer matrix weaving, layered over cool silver-mist silk in luminous high-key overcast light",
+      "lighting_hmu": {
+        "en": "High-key overcast softbox wall (5400K, low 2:1 contrast ratio matching ΔL* 28.9) + gentle coral bounce; soft peach-velvet skin with light freckles, blurred persimmon-coral stain.",
+        "ko": "ΔL* 28.9의 좁은 명암비에 맞춘 5400K 하이키 소프트박스(2:1 저대비) + 은은한 코랄 바운스; 복숭아 벨벳 피부와 블러드 퍼시몬 립."
+      },
+      "movement": {
+        "en": "Approachable modern editorial presence with effortless facial warmth and natural shoulder turn.",
+        "ko": "친근하면서도 세련된 현대적 에디토리얼 표정과 부담 없는 숄더 턴."
+      },
+      "avoid": {
+        "en": "Avoid deep black negative fill or harsh hard snoots that destroy the airy high-key (L_min 52.7) haze.",
+        "ko": "L_min 52.7의 밝은 하이키 헤이즈를 깨뜨리는 강한 블랙 네거티브 필이나 하드 스누트 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/17_persimmon_haze.jpg",
+      "fullbody_img": "assets/atlas/fullbody/17_persimmon_haze_full.jpg"
+    },
+    {
+      "id": "18",
+      "slug": "plum_ember",
+      "title": "Plum ember",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "avant",
+      "casting_category": "Experimental Avant-Garde High-Fashion",
+      "height_cm": 177,
+      "height_imperial": "5'10\"",
+      "sample_frame": {
+        "en": "Angular Avant-Garde · EU 34–36 / US 2–4 / KR 44–55",
+        "ko": "앵귤러 아방가르드 · EU 34–36 / US 2–4 / KR 44–55"
+      },
+      "mst_range": [
+        5,
+        5
+      ],
+      "stops": [
+        "#2A0E16",
+        "#8F302B",
+        "#BB8B6C",
+        "#8CB8C4",
+        "#DBD3DC"
+      ],
+      "effect_seed": "pixel dither (cell 10 px)",
+      "fabric_family": "graphic_jacquard",
+      "cielab": {
+        "dL": 77.6,
+        "L_min": 7.8,
+        "L_max": 85.4,
+        "L_avg": 52.3,
+        "C_avg": 22.4,
+        "C_max": 47.1,
+        "b_avg": 7.1,
+        "b_span": 35.9,
+        "stops_lab": [
+          {
+            "L": 7.8,
+            "a": 15.6,
+            "b": 1.2,
+            "C": 15.7,
+            "ita_deg": -88.4
+          },
+          {
+            "L": 34.3,
+            "a": 39.8,
+            "b": 25.1,
+            "C": 47.1,
+            "ita_deg": -32.2
+          },
+          {
+            "L": 61.8,
+            "a": 14.3,
+            "b": 23.7,
+            "C": 27.7,
+            "ita_deg": 26.4
+          },
+          {
+            "L": 72.1,
+            "a": -11.8,
+            "b": -10.8,
+            "C": 16.0,
+            "ita_deg": 116.1
+          },
+          {
+            "L": 85.4,
+            "a": 4.4,
+            "b": -3.5,
+            "C": 5.6,
+            "ita_deg": 95.6
+          }
+        ],
+        "profile": "dark->light"
+      },
+      "body": "Angular avant-garde slim runway build, crisp dramatic posture and expressive silhouette",
+      "skin": "MST 5, complex neutral-olive bronze undertone effortlessly bridging hot oxblood-copper and icy glacier-blue, sculpted satin finish with faint icy-lavender highlight on cheekbones",
+      "face": "Striking diamond bone structure, sharp elongated upturned eyes, pronounced nose bridge, deep plum-burgundy satin lip, sleek dark espresso-plum slicked hair",
+      "texture_translation": "Bold micro-checkerboard jacquard structured coat weaving oxblood, burnished copper, and glacier-cyan threads echoing 10px square pixel dithering, dramatic dual warm-ember and icy-blue studio gel lighting",
+      "lighting_hmu": {
+        "en": "Dual opposing gels: warm ember-copper key (3200K) + icy glacier-cyan edge kicker (7000K) carving diamond cheekbones; sculpted satin olive-bronze base, deep plum-burgundy satin lip.",
+        "ko": "양면 대비 젤(3200K 웜 엠버 키 + 7000K 아이시 글레이셔 키커)로 광대 골격 강조; 스컬프티드 새틴 베이스, 딥 플럼 버건디 립."
+      },
+      "movement": {
+        "en": "Sharp asymmetric couture angles and intense directional eye-line matching micro-checker jacquard tension.",
+        "ko": "마이크로 체커 자카드의 시각적 긴장감에 맞춘 날카로운 비대칭 앵글과 강렬한 시선."
+      },
+      "avoid": {
+        "en": "Avoid single flat frontal strobe that blends oxblood and glacier-cyan into dull muddy gray.",
+        "ko": "옥스블러드와 글레이셔 시안을 탁한 회색으로 뭉개버리는 단조로운 정면 스트로브 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/18_plum_ember.jpg",
+      "fullbody_img": "assets/atlas/fullbody/18_plum_ember_full.jpg"
+    },
+    {
+      "id": "19",
+      "slug": "shrine_gate",
+      "title": "Shrine gate",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "avant",
+      "casting_category": "Concept Beauty & Neo-Retro Avant-Garde Editorial",
+      "height_cm": 174,
+      "height_imperial": "5'9\"",
+      "sample_frame": {
+        "en": "Crisp Architectural · EU 34 / US 2 / KR 44",
+        "ko": "크리스프 아키텍처 · EU 34 / US 2 / KR 44"
+      },
+      "mst_range": [
+        2,
+        2
+      ],
+      "stops": [
+        "#18121E",
+        "#2D1827",
+        "#7C2D32",
+        "#C57871",
+        "#E2D3CE"
+      ],
+      "effect_seed": "CRT scanlines (triad 18 px)",
+      "fabric_family": "lacquered_satin",
+      "cielab": {
+        "dL": 79.1,
+        "L_min": 6.5,
+        "L_max": 85.6,
+        "L_avg": 38.5,
+        "C_avg": 20.3,
+        "C_max": 37.8,
+        "b_avg": 4.6,
+        "b_span": 23.9,
+        "stops_lab": [
+          {
+            "L": 6.5,
+            "a": 5.8,
+            "b": -7.2,
+            "C": 9.3,
+            "ita_deg": -99.4
+          },
+          {
+            "L": 11.7,
+            "a": 13.4,
+            "b": -5.8,
+            "C": 14.6,
+            "ita_deg": -98.6
+          },
+          {
+            "L": 30.4,
+            "a": 34.7,
+            "b": 15.0,
+            "C": 37.8,
+            "ita_deg": -52.6
+          },
+          {
+            "L": 58.5,
+            "a": 29.3,
+            "b": 16.7,
+            "C": 33.7,
+            "ita_deg": 27.0
+          },
+          {
+            "L": 85.6,
+            "a": 4.3,
+            "b": 4.3,
+            "C": 6.1,
+            "ita_deg": 83.1
+          }
+        ],
+        "profile": "dark->light"
+      },
+      "body": "Crisp architectural slim frame, poised ceremonious upright posture, sharp collar-shoulder line",
+      "skin": "MST 2, high-contrast cool ivory porcelain allowing jet-black hair and torii vermilion to pop starkly, smooth ceramic-satin finish",
+      "face": "High facial contrast East Asian editorial features, long straight obsidian-black hair, crisp straight brows, steady piercing dark eyes, rich torii-vermilion semi-matte full lips",
+      "texture_translation": "Lacquered torii-vermilion satin drape paired with structured obsidian-plum architectural collar, subtle retro-futuristic horizontal phosphor light-streak backdrop echoing CRT scanlines",
+      "lighting_hmu": {
+        "en": "Clean ceramic frontal beauty key (5400K) + horizontal linear tube-light backdrop (warm vermilion/amber phosphor streak); smooth ceramic-satin ivory skin, opaque torii-vermilion lip, obsidian straight hair.",
+        "ko": "5400K 세라믹 정면 뷰티 키 + 수평 튜브 라이트 배경(버밀리온 주사선 발광); 매끄러운 세라믹 새틴 피부, 선명한 토리이 버밀리온 립, 직모 흑발."
+      },
+      "movement": {
+        "en": "Ceremonious upright stillness and deadpan high-contrast editorial symmetry.",
+        "ko": "정자세의 의식적 정적감과 고대비 에디토리얼 대칭 구도."
+      },
+      "avoid": {
+        "en": "Avoid warm tan contouring or messy textured waves that dilute the crisp black-ivory-vermilion graphic contrast.",
+        "ko": "흑발·아이보리·주홍의 선명한 그래픽 대비를 흐리는 브론징 컨투어나 부스스한 웨이브 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/19_shrine_gate.jpg",
+      "fullbody_img": "assets/atlas/fullbody/19_shrine_gate_full.jpg"
+    },
+    {
+      "id": "20",
+      "slug": "red_horizon",
+      "title": "Red horizon",
+      "pack": "seed-womenswear-20",
+      "gender_presentation": "womenswear",
+      "age_band": "core-20s-30s",
+      "division_key": "runway",
+      "casting_category": "Iconic Magazine Cover & High-Fashion Runway",
+      "height_cm": 180,
+      "height_imperial": "5'11\"",
+      "sample_frame": {
+        "en": "Iconic Cover & Runway · EU 34–38 / US 2–6 / KR 44–66",
+        "ko": "아이코닉 커버·런웨이 · EU 34–38 / US 2–6 / KR 44–66"
+      },
+      "mst_range": [
+        8,
+        9
+      ],
+      "stops": [
+        "#0C0B0C",
+        "#7A2621",
+        "#D7585C",
+        "#EEB0BD",
+        "#C2C6CD"
+      ],
+      "effect_seed": "halftone (screen 14 px at 45 deg)",
+      "fabric_family": "sculpted_wool_satin",
+      "cielab": {
+        "dL": 76.7,
+        "L_min": 3.1,
+        "L_max": 79.8,
+        "L_avg": 48.7,
+        "C_avg": 25.5,
+        "C_max": 55.5,
+        "b_avg": 9.0,
+        "b_span": 27.5,
+        "stops_lab": [
+          {
+            "L": 3.1,
+            "a": 0.4,
+            "b": -0.3,
+            "C": 0.5,
+            "ita_deg": -90.4
+          },
+          {
+            "L": 28.5,
+            "a": 36.2,
+            "b": 23.4,
+            "C": 43.1,
+            "ita_deg": -42.6
+          },
+          {
+            "L": 54.2,
+            "a": 50.2,
+            "b": 23.5,
+            "C": 55.5,
+            "ita_deg": 10.2
+          },
+          {
+            "L": 77.8,
+            "a": 24.5,
+            "b": 2.3,
+            "C": 24.6,
+            "ita_deg": 85.3
+          },
+          {
+            "L": 79.8,
+            "a": -0.0,
+            "b": -4.0,
+            "C": 4.0,
+            "ita_deg": 97.6
+          }
+        ],
+        "profile": "dark->light"
+      },
+      "body": "Statuesque iconic runway proportions, commanding broad-balanced shoulders, long sculptural limbs",
+      "skin": "MST 8-9, luminous cool-neutral deep ebony skin creating jewel-like contrast against crimson, powder pink, and chrome gray, flawless high-satin luxury editorial glow",
+      "face": "Bold sculptural magazine-cover bone structure, dramatic high cheekbones, captivating dark eyes, sculpted full lips in crisp carmine-red matte, sleek sculpted buzz cut",
+      "texture_translation": "Architectural pitch-black and deep crimson wool-satin couture coat lined with powdery blush pink, subtle editorial risograph-halftone dot light motif on cool silver-gray studio backdrop under crisp editorial strobe",
+      "lighting_hmu": {
+        "en": "Crisp editorial parabolic reflector (5400K) with controlled specular sheen + warm neutral rim to preserve deep-ebony luminosity without gray cast (MST 8–9 safeguard); crisp carmine-red matte lip, sculpted buzz cut.",
+        "ko": "정밀한 스페큘러 광택을 살리는 5400K 파라볼릭 리플렉터 + MST 8–9 깊은 피부의 회색 캐스트를 막는 웜 뉴트럴 림라이트; 카민 레드 매트 립, 스컬프티드 버즈컷."
+      },
+      "movement": {
+        "en": "Commanding finale runway authority with broad-balanced shoulder lock and unmistakable magazine-cover gaze.",
+        "ko": "피날레 룩을 장악하는 당당한 숄더 락과 매거진 커버급 카리스마 시선."
+      },
+      "avoid": {
+        "en": "Avoid flat over-exposed white fill or chalky matte finishing powders that dull MST 8–9 jewel-like contrast against crimson and blush.",
+        "ko": "MST 8–9 피부와 크림슨·블러시의 보석 같은 대비를 흐리는 과노출 화이트 필이나 백탁 파우더 회피."
+      },
+      "portrait_img": "assets/atlas/portraits/20_red_horizon.jpg",
+      "fullbody_img": "assets/atlas/fullbody/20_red_horizon_full.jpg"
+    }
+  ],
+  "references": [
+    "Del Bino, S., & Bernerd, F. (2013). Variations in skin colour and the biological consequences of ultraviolet radiation exposure. British Journal of Dermatology, 169(Suppl. 3), 33–40. https://doi.org/10.1111/bjd.12529",
+    "Elliot, A. J., & Maier, M. A. (2014). Color psychology: Effects of perceiving color on psychological functioning in humans. Annual Review of Psychology, 65(1), 95–120. https://doi.org/10.1146/annurev-psych-010213-115035",
+    "Entwistle, J. (2002). The aesthetic economy: The production of value in the field of fashion modelling. Journal of Consumer Culture, 2(3), 317–339. https://doi.org/10.1177/146954050200200302",
+    "Entwistle, J., & Wissinger, E. (2006). Keeping up appearances: Aesthetic labour in the fashion modelling industries of London and New York. The Sociological Review, 54(4), 774–794. https://doi.org/10.1111/j.1467-954X.2006.00671.x",
+    "Fink, B., Grammer, K., & Matts, P. (2006). Visible skin color distribution plays a role in the perception of age, attractiveness, and health in female faces. Evolution and Human Behavior, 27(6), 433–442. https://doi.org/10.1016/j.evolhumbehav.2006.08.007",
+    "Heldreth, C. M., Monk, E. P., Clark, A. T., Schumann, C., Eyee, X., & Ricco, S. (2024). Which skin tone measures are the most inclusive? An investigation of skin tone measures for artificial intelligence. ACM Journal on Responsible Computing, 1(1), 1–21. https://doi.org/10.1145/3632120",
+    "Jonauskaite, D., Abu-Akel, A., Dael, N., Oberfeld, D., Abdel-Khalek, A. M., Al-Rasheed, A. S., Antonietti, J.-P., Bogushevskaya, V., Chamseddine, A., Chkonia, E., Corona, V., Fonseca-Pedrero, E., Griber, Y. A., Grimshaw, G., Hasan, A. A., Havelka, J., Hirnstein, M., Karlsson, B. S. A., Laurent, E., ... Mohr, C. (2020). Universal patterns in color-emotion associations are further shaped by linguistic and geographic proximity. Psychological Science, 31(10), 1245–1260. https://doi.org/10.1177/0956797620948810",
+    "Little, A. C., Jones, B. C., & DeBruine, L. M. (2011). Facial attractiveness: Evolutionary based research. Philosophical Transactions of the Royal Society B: Biological Sciences, 366(1571), 1638–1659. https://doi.org/10.1098/rstb.2010.0404",
+    "Ou, L., Luo, M. R., Woodcock, A., & Wright, A. (2004). A study of colour emotion and colour preference. Part I: Colour emotions for single colours. Color Research & Application, 29(3), 232–240. https://doi.org/10.1002/col.20010",
+    "Palmer, S. E., & Schloss, K. B. (2010). An ecological valence theory of human color preference. Proceedings of the National Academy of Sciences, 107(19), 8877–8882. https://doi.org/10.1073/pnas.0906172107",
+    "Perrett, D. I., & Sprengelmeyer, R. (2021). Clothing aesthetics: Consistent colour choices to match fair and tanned skin tones. i-Perception, 12(6), Article 20416695211053361. https://doi.org/10.1177/20416695211053361",
+    "Russell, R. (2009). A sex difference in facial contrast and its exaggeration by cosmetics. Perception, 38(8), 1211–1219. https://doi.org/10.1068/p6331",
+    "Saito, Y. (1997). The Japanese aesthetics of imperfection and insufficiency. The Journal of Aesthetics and Art Criticism, 55(4), 377–385. https://doi.org/10.2307/430925",
+    "Sokolovsky, D. (2026). 20 textured gradients for your next project [X post by @heydamir, December 2]. https://x.com/heydamir/status/2127852614994075657",
+    "Spence, C. (2011). Crossmodal correspondences: A tutorial review. Attention, Perception, & Psychophysics, 73(4), 971–995. https://doi.org/10.3758/s13414-010-0073-7",
+    "Tamura, H., Mori, S., & Yamawaki, T. (1978). Textural features corresponding to visual perception. IEEE Transactions on Systems, Man, and Cybernetics, 8(6), 460–473. https://doi.org/10.1109/TSMC.1978.4309999"
+  ]
+}

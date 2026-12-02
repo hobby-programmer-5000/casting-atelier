@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chroma Casting Atelier — Pre-Production Colorimetry &amp; Casting Brief Studio</title>
+  <meta name="description" content="100% local fashion pre-production casting studio: translate fabric swatches and palettes into CIELAB D65 specs, Monk Skin Tone 1–10 harmony/contrast bands, line-up telemetry, and agency-ready casting briefs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <a class="brand" href="#studio" id="brand-home">
+          <span class="brand-name">Chroma Casting Atelier</span>
+          <span class="brand-sub" data-i18n="brandSub">PRE-PRODUCTION COLORIMETRY &amp; CASTING BRIEF STUDIO</span>
+        </a>
+        <span class="nda-pill" title="All uploaded images and briefs stay strictly inside your local browser.">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-i18n="ndaBadge">100% Local · Zero Upload (NDA-Safe)</span>
+        </span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Studio Workspaces">
+        <button class="nav-tab active" data-ws="studio" type="button">
+          <span data-i18n="navStudio">01 Swatch Studio</span>
+        </button>
+        <button class="nav-tab" data-ws="lineup" type="button">
+          <span data-i18n="navLineup">02 Line-up Board</span>
+          <span class="count-badge" id="nav-lineup-count">0</span>
+        </button>
+        <button class="nav-tab" data-ws="brief" type="button">
+          <span data-i18n="navBrief">03 Agency Brief</span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="btn btn-sm" id="btn-open-atlas" type="button" data-i18n="navAtlas">Seed Atlas (20)</button>
+        <button class="btn btn-sm" id="btn-lang" type="button" data-i18n="langToggle">한국어</button>
+        <button class="btn btn-sm" id="btn-theme" type="button" data-i18n="themeDark">Darkroom</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ==================== WORKSPACE 1: SWATCH & SPEC STUDIO ==================== -->
+    <section id="ws-studio" class="workspace active" aria-labelledby="studio-h">
+      <div class="ws-header">
+        <div>
+          <p class="ws-kicker" data-i18n="studioKicker">Workspace 01 — Palette &amp; Materiality to Casting Spec</p>
+          <h1 class="ws-title" id="studio-h" data-i18n="studioTitle">Translate collection swatches into agency-ready casting specs.</h1>
+          <p class="ws-lead" data-i18n="studioLead">Drop an unreleased fabric swatch or moodboard image (processed strictly in browser memory) or edit 5 HEX stops to calculate CIELAB D65 geometry, Monk Skin Tone 1–10 bands, HMU/lighting recipes, and nearest seed archetypes.</p>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Input Rail -->
+        <div class="stack">
+          <div class="panel">
+            <div class="dropzone" id="dropzone">
+              <strong data-i18n="dropTitle">Drop fabric swatch or moodboard photo</strong>
+              <p style="margin:5px 0 12px;font-size:12px;color:var(--ink-muted);" data-i18n="dropSub">JPG / PNG / WebP · 100% local Canvas CIELAB k-means++ extraction · Never leaves your device</p>
+              <input type="file" id="swatch-file-input" accept="image/*" hidden />
+              <button class="btn btn-sm btn-primary" id="btn-choose-file" type="button" data-i18n="dropBtn">Choose Image</button>
+              <div class="drop-preview-wrap" id="drop-preview" style="display:none;">
+                <img class="drop-preview-img" id="drop-preview-img" alt="Uploaded fabric swatch preview" />
+                <div>
+                  <div style="font-weight:600;font-size:12.5px;" id="drop-preview-name"></div>
+                  <div style="font-family:var(--font-mono);font-size:11px;color:var(--tier-reviewed);" id="drop-preview-meta"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <span class="section-label" data-i18n="presetsLabel">Seasonal Collection Presets</span>
+              <div class="preset-chips" id="seasonal-presets"></div>
+            </div>
+
+            <div style="margin-top:14px;" class="field">
+              <label for="seed-select" data-i18n="seedSelectLabel">Or load from 20 Seed Gradients</label>
+              <select class="select" id="seed-select"></select>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head" style="margin-bottom:10px;">
+              <h2 class="panel-title" style="font-size:18px;" data-i18n="paletteEditorTitle">5-Stop Collection Palette</h2>
+              <div style="display:flex;gap:5px;">
+                <button class="btn btn-sm btn-ghost" id="btn-reverse" type="button" data-i18n="btnReverse">Reverse Polarity</button>
+                <button class="btn btn-sm btn-ghost" id="btn-add-stop" type="button" data-i18n="btnAddStop">+ Stop</button>
+                <button class="btn btn-sm btn-ghost" id="btn-remove-stop" type="button" data-i18n="btnRemoveStop">− Stop</button>
+              </div>
+            </div>
+            <div class="stops-list" id="stops-list"></div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title" style="font-size:18px;margin-bottom:12px;" data-i18n="materialTitle">Materiality &amp; Casting Target</h2>
+            <div class="stack" style="gap:11px;">
+              <div class="field">
+                <label for="sel-fabric" data-i18n="lblFabric">Fabric &amp; Surface Texture</label>
+                <select class="select" id="sel-fabric"></select>
+              </div>
+              <div class="field">
+                <label for="sel-lighting" data-i18n="lblLighting">Target Lighting Mood</label>
+                <select class="select" id="sel-lighting"></select>
+              </div>
+              <div class="form-2col">
+                <div class="field">
+                  <label for="sel-division" data-i18n="lblDivision">Casting Division</label>
+                  <select class="select" id="sel-division">
+                    <option value="womenswear">Womenswear</option>
+                    <option value="menswear">Menswear</option>
+                    <option value="nonbinary">Non-Binary / Fluid</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sel-age" data-i18n="lblAge">Age Spectrum</label>
+                  <select class="select" id="sel-age">
+                    <option value="emerging_18_25">Emerging (18–25)</option>
+                    <option value="core_25_35" selected>Core Editorial (25–35)</option>
+                    <option value="mature_40_60">Mature (40–60+)</option>
+                    <option value="cross_generational">Cross-Generational</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-2col">
+                <div class="field">
+                  <label for="sel-frame" data-i18n="lblFrame">Frame &amp; Sample Size</label>
+                  <select class="select" id="sel-frame"></select>
+                </div>
+                <div class="field">
+                  <label for="sel-mst-strategy" data-i18n="lblMstStrategy">Brief MST Strategy</label>
+                  <select class="select" id="sel-mst-strategy">
+                    <option value="harmony" data-i18n="mstStratHarmony">Tonal Harmony Band</option>
+                    <option value="contrast" data-i18n="mstStratContrast">Editorial Contrast Band</option>
+                    <option value="dual" selected data-i18n="mstStratDual">Open Dual-Band (Inclusive)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="inp-look-name" data-i18n="lblLookName">Look / Capsule Title</label>
+                <input class="input" id="inp-look-name" type="text" placeholder="e.g. Look 01 — Double-Faced Indigo Coat" />
+              </div>
+              <div class="field">
+                <label for="inp-look-notes" data-i18n="lblLookNotes">Garment / Styling Note (optional)</label>
+                <textarea class="textarea" id="inp-look-notes" placeholder="e.g. Heavy wool twill, architectural collar, minimal jewelry"></textarea>
+              </div>
+              <button class="btn btn-primary" id="btn-add-lineup" type="button" style="width:100%;padding:11px;" data-i18n="btnAddLineup">+ Add Look to Line-up Board</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Evidence-Graded Spec Stage -->
+        <div class="stack">
+          <!-- 1. Measured CIELAB -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title" data-i18n="metricsTitle">Colorimetric Profile</h2>
+              <span class="tier-badge tier-measured" data-i18n="tierMeasured">MEASURED · CIE D65</span>
+            </div>
+            <div class="gradient-ribbon" id="gradient-ribbon"></div>
+            <div class="metrics-strip" id="metrics-strip"></div>
+            <div class="spark-box">
+              <div class="spark-head">
+                <span class="section-label" style="margin:0;" data-i18n="curveTitle">5-Stop L* Lightness Geometry</span>
+                <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);" id="curve-profile-label"></span>
+              </div>
+              <svg id="curve-svg" viewBox="0 0 560 92" width="100%" height="92" aria-label="CIELAB lightness curve"></svg>
+            </div>
+          </div>
+
+          <!-- 2. Peer-Reviewed MST & Contrast -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title" data-i18n="skinTitle">Monk Skin Tone (MST 1–10) &amp; Facial Contrast</h2>
+              <span class="tier-badge tier-reviewed" data-i18n="tierReviewed">PEER-REVIEWED · 15 DOIs</span>
+            </div>
+            <div class="dual-cards">
+              <div class="sub-card">
+                <h4 data-i18n="harmonyLbl">Tonal Harmony Band</h4>
+                <div class="big-val" id="mst-harmony-val">—</div>
+                <p id="mst-harmony-desc"></p>
+              </div>
+              <div class="sub-card">
+                <h4 data-i18n="contrastLbl">High-Contrast Editorial Band</h4>
+                <div class="big-val" id="mst-contrast-val">—</div>
+                <p id="mst-contrast-desc"></p>
+              </div>
+            </div>
+            <div class="mst-strip" id="mst-strip"></div>
+            <p style="margin:0 0 12px;font-size:11.5px;color:var(--ink-muted);" data-i18n="mstScaleCaption">Official 10-shade Monk Skin Tone scale (Heldreth et al., 2024). Hover shades for CIE D65 L* and ΔE00.</p>
+            <div class="spec-rows">
+              <div class="spec-row">
+                <span class="spec-row-k" data-i18n="facialContrastLbl">Facial Luminance Contrast</span>
+                <div class="spec-row-v" id="facial-contrast-text"></div>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row-k" data-i18n="skinFinishLbl">Texture-to-Skin Finish</span>
+                <div class="spec-row-v" id="skin-finish-text"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Editorial Heuristic Craft -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title" data-i18n="studioCraftTitle">Sizing, HMU, Lighting &amp; Conflict Guardrails</h2>
+              <span class="tier-badge tier-heuristic" data-i18n="tierHeuristic">HEURISTIC · STUDIO CRAFT</span>
+            </div>
+            <div class="spec-rows" id="craft-specs"></div>
+          </div>
+
+          <!-- 4. Nearest Seed Archetypes -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" data-i18n="nearestTitle">Nearest Visual Seed Archetypes</h2>
+                <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-muted);" data-i18n="nearestSub">Ranked by perceptual CIEDE2000 &amp; CIELAB feature distance against the 20-model seed archive (fictional references only).</p>
+              </div>
+              <div style="display:flex;gap:5px;">
+                <button class="btn btn-sm" id="match-view-portrait" type="button" data-i18n="btnViewPortrait">Portrait</button>
+                <button class="btn btn-sm btn-primary" id="match-view-full" type="button" data-i18n="btnViewFull">Full-Body</button>
+              </div>
+            </div>
+            <div class="match-grid" id="nearest-matches"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKSPACE 2: LINE-UP BOARD ==================== -->
+    <section id="ws-lineup" class="workspace" aria-labelledby="lineup-h">
+      <div class="ws-header">
+        <div>
+          <p class="ws-kicker" data-i18n="lineupKicker">Workspace 02 — Multi-Look Show &amp; Campaign Auditor</p>
+          <h1 class="ws-title" id="lineup-h" data-i18n="lineupTitle">Line-up Board &amp; Representation Telemetry</h1>
+          <p class="ws-lead" data-i18n="lineupLead">Sequence your looks to inspect tonal lightness pacing (L*) across the show arc and audit Monk Skin Tone 1–10 representation before contacting agencies.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btn-demo-ss" type="button" data-i18n="btnLoadDemoSS">Load 6-Look SS Capsule</button>
+          <button class="btn btn-sm" id="btn-demo-aw" type="button" data-i18n="btnLoadDemoAW">Load 8-Look AW Runway</button>
+          <button class="btn btn-sm" id="btn-atlas-add" type="button" data-i18n="btnOpenAtlasAdd">+ Pick from Seed Atlas</button>
+          <button class="btn btn-sm btn-ghost" id="btn-clear-lineup" type="button" data-i18n="btnClearLineup">Clear Board</button>
+          <button class="btn btn-sm btn-primary" id="btn-go-brief" type="button" data-i18n="btnGoBrief">Export Agency Brief →</button>
+        </div>
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title" style="font-size:19px;" data-i18n="pacingTitle">Show Lightness (L*) &amp; Chroma Pacing</h2>
+            <span class="tier-badge tier-measured" data-i18n="tierMeasured">MEASURED · CIE D65</span>
+          </div>
+          <svg id="pacing-svg" viewBox="0 0 680 156" width="100%" height="156" aria-label="Show lightness pacing curve"></svg>
+          <div id="pacing-alerts" class="stack" style="gap:8px;margin-top:10px;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title" style="font-size:19px;" data-i18n="mstAuditTitle">MST 1–10 Representation Audit</h2>
+            <span class="tier-badge tier-reviewed" data-i18n="tierReviewed">PEER-REVIEWED · 15 DOIs</span>
+          </div>
+          <div class="mst-hist" id="mst-hist"></div>
+          <div id="band-summary" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px;"></div>
+          <div id="diversity-alerts" class="stack" style="gap:8px;"></div>
+        </div>
+      </div>
+
+      <div id="lineup-list" class="lineup-list"></div>
+    </section>
+
+    <!-- ==================== WORKSPACE 3: AGENCY BRIEF EXPORTER ==================== -->
+    <section id="ws-brief" class="workspace" aria-labelledby="brief-h">
+      <div class="ws-header">
+        <div>
+          <p class="ws-kicker" data-i18n="briefKicker">Workspace 03 — Agency Outreach &amp; Production Spec</p>
+          <h1 class="ws-title" id="brief-h" data-i18n="briefTitle">Agency Casting Brief &amp; Breakdown Sheet</h1>
+          <p class="ws-lead" data-i18n="briefLead">Edit production headers below, then print a clean A4/Letter PDF deck, copy a plain-text agency email, download Markdown, or save/re-import your project JSON locally.</p>
+        </div>
+      </div>
+
+      <div class="brief-toolbar no-print">
+        <button class="btn btn-primary" id="btn-print-pdf" type="button" data-i18n="btnPrintPdf">Print / Save PDF Deck</button>
+        <button class="btn btn-accent" id="btn-copy-email" type="button" data-i18n="btnCopyEmail">Copy Agency Email</button>
+        <button class="btn" id="btn-download-md" type="button" data-i18n="btnDownloadMd">Download Markdown</button>
+        <button class="btn" id="btn-export-json" type="button" data-i18n="btnExportJson">Save JSON</button>
+        <button class="btn btn-ghost" id="btn-import-json" type="button" data-i18n="btnImportJson">Import JSON</button>
+        <input type="file" id="import-json-input" accept="application/json,.json" hidden />
+      </div>
+
+      <div class="panel no-print" style="margin-bottom:22px;">
+        <div class="brief-form-grid">
+          <div class="field">
+            <label for="brief-brand" data-i18n="formBrand">Brand / House</label>
+            <input class="input" id="brief-brand" type="text" value="ATELIER NOIR SEOUL" />
+          </div>
+          <div class="field">
+            <label for="brief-season" data-i18n="formSeason">Season</label>
+            <input class="input" id="brief-season" type="text" value="SS27 Editorial &amp; Showroom" />
+          </div>
+          <div class="field">
+            <label for="brief-format" data-i18n="formFormat">Production Format</label>
+            <select class="select" id="brief-format">
+              <option value="Runway Show">Runway Show</option>
+              <option value="Campaign &amp; Lookbook" selected>Campaign &amp; Lookbook</option>
+              <option value="Editorial Print">Editorial Print</option>
+              <option value="E-Commerce &amp; Showroom">E-Commerce &amp; Showroom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="brief-dates" data-i18n="formDates">Option / Fitting / Shoot Dates</label>
+            <input class="input" id="brief-dates" type="text" value="Casting Oct 12 · Fitting Oct 18 · Shoot Oct 20–21" />
+          </div>
+          <div class="field">
+            <label for="brief-usage" data-i18n="formUsage">Usage / Territory / Exclusivity</label>
+            <input class="input" id="brief-usage" type="text" value="Global Digital + Print Lookbook, 12 months, non-exclusive" />
+          </div>
+          <div class="field">
+            <label for="brief-contact" data-i18n="formContact">Casting Director / Producer Contact</label>
+            <input class="input" id="brief-contact" type="text" value="Casting Desk · casting@house-example.com" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="brief-summary" data-i18n="formSummary">Creative Direction Summary</label>
+          <textarea class="textarea" id="brief-summary">Translating architectural mineral tones, tactile natural textiles, and controlled chiaroscuro into an inclusive multi-division cast spanning Monk Skin Tone 1–10. Seeking poised camera presence over exaggerated commercial posing.</textarea>
+        </div>
+      </div>
+
+      <!-- Live Print-Ready Agency Casting Brief Preview -->
+      <article class="brief-sheet" id="brief-sheet"></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerCredit">Chroma Casting Atelier · Local-Only Fashion Pre-Production Tool · Built on 15 Crossref-verified DOIs &amp; seed visual archive inspired by @heydamir.</span>
+    <span>
+      <a href="METHODOLOGY.md" target="_blank" rel="noopener">Methodology (15 DOIs)</a> ·
+      <a href="CONTRIBUTORS.md" target="_blank" rel="noopener">Contributors</a> ·
+      <a href="https://hobby-programmer-5000.github.io/textured-gradient-models/" target="_blank" rel="noopener">20-Gradient Seed Archive</a>
+    </span>
+  </footer>
+
+  <!-- Seed Atlas Browser Modal -->
+  <div class="modal-backdrop" id="modal-atlas" role="dialog" aria-modal="true" aria-labelledby="atlas-modal-title">
+    <div class="modal-dialog">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="atlas-modal-title" data-i18n="atlasModalTitle">Seed Visual Reference Atlas (20 Fictional Archetypes)</h2>
+          <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-muted);" data-i18n="atlasModalSub"></p>
+        </div>
+        <button class="btn btn-sm" id="btn-close-atlas" type="button">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;" id="atlas-filters">
+        <button class="btn btn-sm btn-primary" data-div="all" type="button" data-i18n="atlasFilterAll">All (20)</button>
+        <button class="btn btn-sm" data-div="runway" type="button" data-i18n="atlasFilterRunway">Runway / Couture</button>
+        <button class="btn btn-sm" data-div="avant" type="button" data-i18n="atlasFilterAvant">Avant-Garde</button>
+        <button class="btn btn-sm" data-div="beauty" type="button" data-i18n="atlasFilterBeauty">Beauty / Petite</button>
+        <button class="btn btn-sm" data-div="resort" type="button" data-i18n="atlasFilterResort">Resort / Curve</button>
+      </div>
+      <div class="atlas-grid" id="atlas-grid"></div>
+    </div>
+  </div>
+
+  <!-- Comp Card Inspection Modal -->
+  <div class="modal-backdrop" id="modal-comp" role="dialog" aria-modal="true" aria-labelledby="comp-modal-title">
+    <div class="modal-dialog" style="width:min(940px,100%);">
+      <div class="panel-head">
+        <h2 class="panel-title" id="comp-modal-title">Comp Card</h2>
+        <button class="btn btn-sm" id="btn-close-comp" type="button">✕</button>
+      </div>
+      <div id="comp-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
