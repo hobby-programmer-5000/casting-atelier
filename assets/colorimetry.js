@@ -804,3 +804,119 @@ export function auditLineup(looks, mstScale) {
     diversityFlags
   };
 }
+
+/**
+ * Sample an average RGB color from a small patch (default radius 6px) around normalized (nx, ny)
+ * on a local RGBA canvas buffer — zero mutation of source pixels, strictly read-only measurement.
+ */
+export function samplePatchFromRgba(rgbaData, width, height, nx = 0.5, ny = 0.3, radius = 6) {
+  const cx = Math.max(0, Math.min(width - 1, Math.round(nx * width)));
+  const cy = Math.max(0, Math.min(height - 1, Math.round(ny * height)));
+  let rSum = 0, gSum = 0, bSum = 0, n = 0;
+  for (let y = Math.max(0, cy - radius); y <= Math.min(height - 1, cy + radius); y++) {
+    for (let x = Math.max(0, cx - radius); x <= Math.min(width - 1, cx + radius); x++) {
+      const idx = (y * width + x) * 4;
+      if (rgbaData[idx + 3] < 128) continue;
+      rSum += rgbaData[idx];
+      gSum += rgbaData[idx + 1];
+      bSum += rgbaData[idx + 2];
+      n++;
+    }
+  }
+  if (n === 0) return { hex: "#C8A68C", rgb: [200, 166, 140], lab: rgbToLab(200, 166, 140) };
+  const r = Math.round(rSum / n);
+  const g = Math.round(gSum / n);
+  const b = Math.round(bSum / n);
+  return { hex: rgbToHex(r, g, b), rgb: [r, g, b], lab: rgbToLab(r, g, b) };
+}
+
+/**
+ * Evaluate a locally sampled subject/skin swatch side-by-side against a Look's 5-stop palette.
+ * Returns nearest official Monk Skin Tone (1-10) by CIEDE2000, figure-ground luminance contrast
+ * |ΔL*|, average chromatic distance, editorial fit classification, and MST 7-10 lighting safeguard.
+ */
+export function evaluateWallMatch(subjectHex, lookStops, mstScale) {
+  const hex = normalizeHex(subjectHex);
+  const subLab = hexToLab(hex);
+  const lookMetrics = analyzePalette(lookStops);
+
+  // Nearest official MST 1-10 by exact CIEDE2000
+  let nearestMst = mstScale[0];
+  let bestMstDE = Infinity;
+  for (const m of mstScale) {
+    const dE = ciede2000(subLab, m.lab);
+    if (dE < bestMstDE) {
+      bestMstDE = dE;
+      nearestMst = m;
+    }
+  }
+
+  const dEs = lookMetrics.stops_lab.map((pl) => ciede2000(subLab, pl));
+  const avgDE = +(dEs.reduce((s, v) => s + v, 0) / dEs.length).toFixed(1);
+  const minDE = +Math.min(...dEs).toFixed(1);
+  const maxDE = +Math.max(...dEs).toFixed(1);
+  const deltaL = +Math.abs(subLab.L - lookMetrics.L_avg).toFixed(1);
+  const thermalDiff = +(subLab.b - lookMetrics.b_avg).toFixed(1);
+
+  let fitKey = "balanced";
+  let fitLabel = { en: "Balanced Editorial Fit", ko: "균형 에디토리얼 매치" };
+  let fitNote = {
+    en: "Clean mid-range luminance separation against garment palette; adaptable across daylight and studio strobe.",
+    ko: "의상 팔레트와 안정적인 중간 휘도 분리를 보여 자연광·스튜디오 스트로브 모두 유연하게 대응."
+  };
+
+  if (deltaL >= 28 && minDE >= 14) {
+    fitKey = "contrast";
+    fitLabel = { en: "High-Contrast Editorial Fit", ko: "고대비 에디토리얼 매치" };
+    fitNote = {
+      en: `Strong figure-ground luminance contrast (|ΔL*| ${deltaL}) creates crisp runway/cover separation against this look.`,
+      ko: `강한 전경-배경 휘도 분리(|ΔL*| ${deltaL})로 런웨이·커버에서 또렷한 시각적 존재감 형성.`
+    };
+  } else if (deltaL < 12 && avgDE < 22) {
+    fitKey = "low_sep";
+    fitLabel = { en: "Monochrome Merge (Add Rim Light)", ko: "동화형 저분리 (림라이트 권장)" };
+    fitNote = {
+      en: `Skin value sits close to garment mean (|ΔL*| ${deltaL}, avg ΔE00 ${avgDE}); add subtle edge kicker or collar contrast so face does not blend into fabric.`,
+      ko: `피부 명도가 의상 평균에 근접합니다(|ΔL*| ${deltaL}, 평균 ΔE00 ${avgDE}). 얼굴 윤곽 분리를 위해 엣지 키커나 칼라 대비 보강 권장.`
+    };
+  } else if (avgDE <= 28) {
+    fitKey = "harmony";
+    fitLabel = { en: "Tonal Harmony Fit", ko: "조화형 톤온톤 매치" };
+    fitNote = {
+      en: `Low perceptual distance (avg ΔE00 ${avgDE}) delivers refined tonal cohesion suited to quiet-luxury lookbooks.`,
+      ko: `낮은 색차(평균 ΔE00 ${avgDE})로 콰이어트 럭셔리 룩북에 어울리는 차분한 톤온톤 조화 구현.`
+    };
+  }
+
+  const deepSafeguard = nearestMst.level >= 7
+    ? {
+        needed: true,
+        en: `Sampled MST ${nearestMst.level} (Deep): Avoid cool flat frontal fill or titanium-dioxide powder; use warm champagne/neutral bounce to preserve rich dimensional sheen.`,
+        ko: `샘플링 MST ${nearestMst.level} (딥 구간): 차가운 평면 필과 백탁 파우더 회피; 웜 샴페인·뉴트럴 반사판으로 입체적 광채 보존.`
+      }
+    : {
+        needed: false,
+        en: `Sampled MST ${nearestMst.level}: Match CRI 95+ key Kelvin to garment thermal polarity (b* diff ${thermalDiff >= 0 ? "+" : ""}${thermalDiff}).`,
+        ko: `샘플링 MST ${nearestMst.level}: 원단 색온도 편차(b* 차 ${thermalDiff >= 0 ? "+" : ""}${thermalDiff})에 맞춰 CRI 95+ 키라이트 색온도 정밀 보정.`
+      };
+
+  return {
+    sampledHex: hex,
+    sampledLab: subLab,
+    nearestMst: {
+      level: nearestMst.level,
+      hex: nearestMst.hex,
+      band: nearestMst.band,
+      dE00: +bestMstDE.toFixed(1)
+    },
+    deltaL,
+    avgDE,
+    minDE,
+    maxDE,
+    thermalDiff,
+    fitKey,
+    fitLabel,
+    fitNote,
+    deepSafeguard
+  };
+}

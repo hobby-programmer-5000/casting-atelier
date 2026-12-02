@@ -27,19 +27,23 @@
 
       <nav class="nav-tabs" aria-label="Studio Workspaces">
         <button class="nav-tab active" data-ws="studio" type="button">
-          <span data-i18n="navStudio">01 Swatch Studio</span>
+          <span data-i18n="navStudio">01 Studio</span>
         </button>
         <button class="nav-tab" data-ws="lineup" type="button">
-          <span data-i18n="navLineup">02 Line-up Board</span>
+          <span data-i18n="navLineup">02 Line-up</span>
           <span class="count-badge" id="nav-lineup-count">0</span>
         </button>
         <button class="nav-tab" data-ws="brief" type="button">
-          <span data-i18n="navBrief">03 Agency Brief</span>
+          <span data-i18n="navBrief">03 Brief</span>
+        </button>
+        <button class="nav-tab" data-ws="wall" type="button">
+          <span data-i18n="navWall">04 Casting Wall</span>
+          <span class="count-badge" id="nav-wall-count">0</span>
         </button>
       </nav>
 
       <div class="top-actions">
-        <button class="btn btn-sm" id="btn-open-atlas" type="button" data-i18n="navAtlas">Casting Atlas (30)</button>
+        <button class="btn btn-sm" id="btn-open-atlas" type="button" data-i18n="navAtlas">Atlas (30)</button>
         <button class="btn btn-sm" id="btn-lang" type="button" data-i18n="langToggle">한국어</button>
         <button class="btn btn-sm" id="btn-theme" type="button" data-i18n="themeDark">Darkroom</button>
       </div>
@@ -335,6 +339,68 @@
 
       <!-- Live Print-Ready Agency Casting Brief Preview -->
       <article class="brief-sheet" id="brief-sheet"></article>
+    </section>
+
+    <!-- ==================== WORKSPACE 4: CASTING WALL ==================== -->
+    <section id="ws-wall" class="workspace" aria-labelledby="wall-h">
+      <div class="ws-header">
+        <div>
+          <p class="ws-kicker" data-i18n="wallKicker">Workspace 04 — Local Side-by-Side Digital &amp; Polaroid Simulator</p>
+          <h1 class="ws-title" id="wall-h" data-i18n="wallTitle">Casting Wall &amp; Option Holds Board</h1>
+          <p class="ws-lead" data-i18n="wallLead">Compare agency-submitted digitals or polaroids side-by-side against your collection swatches, click the photo to sample lit skin CIELAB &amp; Monk Skin Tone, and manage 1st/2nd Option &amp; Confirmed holds.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btn-wall-demo" type="button" data-i18n="wallLoadDemoBtn">Load 5 Demo Plates (Fictional)</button>
+          <button class="btn btn-sm btn-ghost" id="btn-wall-clear" type="button" data-i18n="wallClearBtn">Clear Wall</button>
+          <button class="btn btn-sm btn-primary" id="btn-wall-to-brief" type="button" data-i18n="btnGoBrief">Export Agency Brief →</button>
+        </div>
+      </div>
+
+      <div class="wall-privacy-banner">
+        <div style="font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.06em;color:var(--tier-reviewed);margin-bottom:4px;" data-i18n="wallPrivacyTitle">STRICT SESSION-RAM PRIVACY &amp; NY FASHION WORKERS ACT COMPLIANCE</div>
+        <div style="font-size:13px;" data-i18n="wallPrivacyBody">Uploaded model photos remain strictly in local browser memory (0 bytes uploaded, never saved to localStorage or JSON exports) and are NEVER altered, morphed, cropped by AI, or used to create digital replicas — pure side-by-side colorimetry comparison only.</div>
+      </div>
+
+      <div class="wall-controls-grid">
+        <div class="panel">
+          <div class="form-2col">
+            <div class="field">
+              <label for="wall-look-select" data-i18n="wallActiveLookLbl">Active Comparison Look (Collection Swatch Stage)</label>
+              <select class="select" id="wall-look-select"></select>
+            </div>
+            <div class="field">
+              <label for="wall-frame-mode" data-i18n="wallFrameModeLbl">Comparison Layout</label>
+              <select class="select" id="wall-frame-mode">
+                <option value="strip" data-i18n="wallModeStrip">Side Swatch Strip</option>
+                <option value="split" data-i18n="wallModeSplit">Split Collection Backdrop</option>
+                <option value="neutral" data-i18n="wallModeNeutral">Neutral Archival Wall</option>
+              </select>
+            </div>
+          </div>
+          <div class="wall-stage-bar" id="wall-stage-bar"></div>
+        </div>
+
+        <div class="panel">
+          <div class="dropzone" id="wall-dropzone" style="padding:14px;">
+            <strong data-i18n="wallDropTitle">Drop agency digitals / polaroids here (multiple allowed)</strong>
+            <p style="margin:4px 0 10px;font-size:12px;color:var(--ink-muted);" data-i18n="wallDropSub">Session RAM only · Clears automatically on tab close · Zero AI modification</p>
+            <input type="file" id="wall-file-input" accept="image/*" multiple hidden />
+            <button class="btn btn-sm btn-primary" id="btn-wall-choose" type="button" data-i18n="wallDropBtn">Select Polaroids</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;" id="wall-status-filters">
+        <button class="btn btn-sm btn-primary" data-wstatus="all" type="button" data-i18n="wallFilterAll">All</button>
+        <button class="btn btn-sm" data-wstatus="confirmed" type="button" data-i18n="wallFilterConfirmed">Confirmed</button>
+        <button class="btn btn-sm" data-wstatus="opt1" type="button" data-i18n="wallFilterOpt1">1st Option</button>
+        <button class="btn btn-sm" data-wstatus="opt2" type="button" data-i18n="wallFilterOpt2">2nd Option</button>
+        <button class="btn btn-sm" data-wstatus="opt3" type="button" data-i18n="wallFilterOpt3">3rd Option</button>
+        <button class="btn btn-sm" data-wstatus="shortlist" type="button" data-i18n="wallFilterShortlist">Shortlist</button>
+        <button class="btn btn-sm" data-wstatus="pass" type="button" data-i18n="wallFilterPass">Pass</button>
+      </div>
+
+      <div id="wall-grid" class="wall-grid"></div>
     </section>
   </main>
 

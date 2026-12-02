@@ -12,11 +12,12 @@ In fashion pre-production, vague verbal prompts ("moody", "sharp", "effortless")
 - **`PEER-REVIEWED · 15 DOIs`:** Official 10-shade Monk Skin Tone (MST 1–10) harmony and high-contrast bands (Heldreth et al., 2024; Del Bino & Bernerd, 2013), facial luminance contrast targets (Russell, 2009; Perrett & Sprengelmeyer, 2021), color emotion metrics (Ou et al., 2004; Palmer & Schloss, 2010; Elliot & Maier, 2014; Jonauskaite et al., 2020), and visual texture mappings (Tamura et al., 1978; Spence, 2011).
 - **`HEURISTIC · STUDIO CRAFT`:** Practical lighting Kelvin/contrast ratios, modifier guidance, MST 7–10 deep-skin flashback safeguards, dual-unit sample frames (`cm / ft'in"`, `EU / US / KR`), movement cues, and chromatic conflict warnings — explicitly labeled as studio heuristics rather than scientific laws.
 
-## Three Integrated Workspaces
+## Four Integrated Workspaces
 
-1. **01 Swatch & Spec Studio:** Drag and drop an unreleased fabric swatch or moodboard photo (zero bytes leave the browser), edit 2–5 HEX stops, pick materiality/lighting/division/age/frame targets, and generate an instant evidence-graded casting spec plus Top-3 nearest visual matches from the 20-model Seed Atlas.
+1. **01 Swatch & Spec Studio:** Drag and drop an unreleased fabric swatch or moodboard photo (zero bytes leave the browser), edit 2–5 HEX stops, pick materiality/lighting/division/age/frame targets, and generate an instant evidence-graded casting spec plus Top-3 nearest visual matches from the 30-model Casting Atlas.
 2. **02 Line-up Board:** Sequence multi-look runway or campaign capsules, inspect live SVG lightness ($L^*$) pacing curves for monotone runs or abrupt tonal cliffs, and audit Monk Skin Tone 1–10 distribution across Light (`1–3`), Medium (`4–6`), and Deep (`7–10`) bands.
-3. **03 Agency Casting Brief:** Complete project headers (dates, usage, territory, exclusivity) and export via clean A4/Letter Print-to-PDF deck (`@media print`), plain-text agency email copy, downloadable Markdown (`.md`), or local project JSON save/re-import.
+3. **03 Agency Casting Brief:** Complete project headers (dates, usage, territory, exclusivity) and export via clean A4/Letter Print-to-PDF deck (`@media print`), plain-text agency email copy, downloadable Markdown (`.md`), or local project JSON save/re-import. Automatically includes text-only Option Holds summaries from the Casting Wall.
+4. **04 Casting Wall (Phase 3 — Session-RAM Polaroid Simulator):** Drop agency-submitted digitals or polaroids strictly into local browser RAM (0 bytes uploaded, never saved to `localStorage` or JSON exports, zero AI modification), compare them side-by-side against any look's 5-stop fabric strip or split backdrop, click the photo to sample lit skin CIELAB & nearest Monk Skin Tone (`1–10`) with live $|\Delta L^*|$ and $\Delta E_{00}$ fit diagnostics, and tag `Confirmed`, `1st/2nd/3rd Option`, `Shortlist`, or `Pass` holds. Includes a one-click fictional 5-plate demo loader.
 
 ## Privacy, Legal & Ethical Guardrails
 

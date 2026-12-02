@@ -31,7 +31,7 @@ Lighting color temperatures (Kelvin), key-to-fill contrast ratios (`2:1`–`8:1`
 The New York Fashion Workers Act (NY Labor Law Article 36, effective June 19, 2025) requires separate, conspicuous prior written consent and explicit compensation terms before creating or using an AI digital replica of a real model. Chroma Casting Atelier is built strictly as a **pre-production human-casting alignment tool**:
 - Zero real-person likenesses are stored, scraped, trained on, or synthesized.
 - The 30 bundled visual cards (60 studio cuts: 30 portraits + 30 head-to-toe full-body shots) combine 20 womenswear seed archetypes ported from `textured-gradient-models` — whose original 20 color-stop sequences and procedural texture names trace back to the showcase shared by Damir Sokolovsky on X (Sokolovsky, 2026) — with 10 original Phase 2 multi-division plates spanning Menswear, Non-Binary / Fluid, Mature (40–60+), Curve / Plus, and explicit Monk Skin Tone 7 and 10 representation solely to illustrate color-skin-texture interactions in moodboards.
-- All user-uploaded seasonal garment swatches stay in local browser RAM (`0` bytes uploaded) to protect unreleased collection NDAs.
+- All user-uploaded seasonal garment swatches and agency digitals/polaroids on the **04 Casting Wall** stay strictly in local browser RAM (`0` bytes uploaded) to protect unreleased collection NDAs and talent privacy. Uploaded real-model photos are never written to `localStorage`, never serialized into exported JSON/Markdown/Email files, and never altered or morphed by AI; the Casting Wall performs read-only side-by-side CIE D65 patch sampling and option-hold tracking only.
 
 ---
 

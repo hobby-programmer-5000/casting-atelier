@@ -15,7 +15,9 @@ import {
   analyzePalette,
   extractPaletteFromRgba,
   computeCastingSpec,
-  auditLineup
+  auditLineup,
+  samplePatchFromRgba,
+  evaluateWallMatch
 } from "../assets/colorimetry.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -126,4 +128,14 @@ assert.equal(audit.bandCounts.medium, 1);
 assert.equal(audit.bandCounts.deep, 1);
 assert.equal(audit.diversityFlags.length, 0, "Balanced 3-band lineup should have 0 diversity flags");
 assert.equal(audit.pacingAlerts.length, 1, "3 flat looks within ΔL_avg < 5.5 must trigger 1 monotone alert");
-console.log("PASS 5/5: Casting Spec multi-division engine & Line-up Pacing/Diversity Auditor verified.");
+console.log("PASS 5/6: Casting Spec multi-division engine & Line-up Pacing/Diversity Auditor verified.");
+
+// 6. Verify Casting Wall local patch sampler & evaluateWallMatch (MST 10 obsidian vs bright look -> high contrast + deep safeguard)
+const patch = samplePatchFromRgba(rgba, w, h, 0.5, 0.5, 2);
+assert.ok(/^#[0-9A-F]{6}$/.test(patch.hex), `Invalid patch hex: ${patch.hex}`);
+const wallEval = evaluateWallMatch("#292420", ["#E8EFFA", "#C4D3DF", "#9BA1AE", "#49505F", "#0B0C10"], atlas.mst_scale);
+assert.equal(wallEval.nearestMst.level, 10, `Expected MST 10 exact match, got MST ${wallEval.nearestMst.level}`);
+assert.equal(wallEval.nearestMst.dE00, 0, "Exact MST 10 swatch must yield ΔE00 == 0");
+assert.equal(wallEval.deepSafeguard.needed, true, "MST 10 must trigger deep-skin lighting safeguard");
+assert.ok(wallEval.deltaL > 30, `Expected strong contrast against light-mid palette, got ΔL*=${wallEval.deltaL}`);
+console.log(`PASS 6/6: Casting Wall patch sampler & evaluateWallMatch verified (MST ${wallEval.nearestMst.level}, ΔL*=${wallEval.deltaL}, fit=${wallEval.fitKey}).`);

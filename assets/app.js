@@ -5,7 +5,9 @@ import {
   normalizeHex,
   extractPaletteFromRgba,
   computeCastingSpec,
-  auditLineup
+  auditLineup,
+  samplePatchFromRgba,
+  evaluateWallMatch
 } from "./colorimetry.js";
 import { I18N } from "./i18n.js";
 
@@ -77,7 +79,23 @@ const state = {
     summary:
       "Translating architectural mineral tones, tactile natural textiles, and controlled chiaroscuro into an inclusive multi-division cast spanning Monk Skin Tone 1–10. Seeking poised camera presence over exaggerated commercial posing."
   },
-  lineup: []
+  lineup: [],
+  // Session RAM ONLY for real model digitals/polaroids (never written to localStorage or exported JSON)
+  wall: {
+    activeLookIdx: 0,
+    frameMode: "strip",
+    statusFilter: "all",
+    talents: []
+  }
+};
+
+const WALL_STATUS_META = {
+  confirmed: { cls: "st-confirmed", en: "Confirmed", ko: "확정 (Confirmed)" },
+  opt1: { cls: "st-opt1", en: "1st Option", ko: "1순위 옵션" },
+  opt2: { cls: "st-opt2", en: "2nd Option", ko: "2순위 옵션" },
+  opt3: { cls: "st-opt3", en: "3rd Option", ko: "3순위 옵션" },
+  shortlist: { cls: "st-shortlist", en: "Shortlist", ko: "숏리스트" },
+  pass: { cls: "st-pass", en: "Pass", ko: "보류 (Pass)" }
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -787,6 +805,44 @@ function renderBrief() {
 
   const fwaText = l === "ko" ? state.atlas.legal_ethics.fwa_note_ko : state.atlas.legal_ethics.fwa_note_en;
 
+  // Optional Casting Wall Option Holds summary (metadata only — zero real photos exported)
+  const activeHolds = state.wall.talents.filter((x) => x.status !== "pass");
+  const wallSectionHtml = activeHolds.length
+    ? `
+    <h3 class="panel-title" style="font-size:19px;margin:18px 0 6px;">${esc(t("briefWallTitle"))}</h3>
+    <table class="brief-table">
+      <thead>
+        <tr>
+          <th>Talent / Code</th>
+          <th>Agency</th>
+          <th>Assigned Look</th>
+          <th>Status</th>
+          <th>Sampled MST · |ΔL*| · Fit</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${activeHolds
+          .map((tl) => {
+            const st = WALL_STATUS_META[tl.status] || WALL_STATUS_META.shortlist;
+            const lk = state.lineup[tl.assignedLookIdx] || state.lineup[0];
+            const ev = evaluateWallMatch(tl.sampledHex, lk ? lk.stops : state.studio.stops, state.atlas.mst_scale);
+            const lkLabel = lk ? `L${String((tl.assignedLookIdx ?? 0) + 1).padStart(2, "0")} ${lk.name}` : "Studio Palette";
+            return `
+            <tr>
+              <td><strong>${esc(tl.name)}</strong>${tl.isDemo ? " <span style='font-size:10px;color:var(--ink-faint);'>(Demo)</span>" : ""}</td>
+              <td>${esc(tl.agency || "—")}</td>
+              <td>${esc(lkLabel)}</td>
+              <td><span class="status-pill ${st.cls}">${esc(st[l])}</span></td>
+              <td style="font-family:var(--font-mono);font-size:11px;">MST ${ev.nearestMst.level} · |ΔL*| ${ev.deltaL} · ${esc(ev.fitLabel[l])}</td>
+              <td>${esc(tl.notes || "—")}</td>
+            </tr>`;
+          })
+          .join("")}
+      </tbody>
+    </table>`
+    : "";
+
   $("#brief-sheet").innerHTML = `
     <div class="brief-masthead">
       <div>
@@ -835,6 +891,7 @@ function renderBrief() {
       </thead>
       <tbody>${rowsHtml}</tbody>
     </table>
+    ${wallSectionHtml}
 
     <div class="spec-row callout-safeguard" style="margin-bottom:18px;">
       <span class="spec-row-k">${esc(t("briefLegendTitle"))}</span>
@@ -885,6 +942,25 @@ function buildBriefMarkdown() {
     );
   });
 
+  const activeHolds = state.wall.talents.filter((x) => x.status !== "pass");
+  if (activeHolds.length) {
+    lines.push(
+      ``,
+      `## Casting Wall Option Holds (Text Metadata Only — No Private Images Included)`,
+      `| Talent / Code | Agency | Assigned Look | Status | Sampled MST · |ΔL*| | Notes |`,
+      `|---|---|---|---|---|---|`
+    );
+    activeHolds.forEach((tl) => {
+      const st = WALL_STATUS_META[tl.status] || WALL_STATUS_META.shortlist;
+      const lk = state.lineup[tl.assignedLookIdx] || state.lineup[0];
+      const ev = evaluateWallMatch(tl.sampledHex, lk ? lk.stops : state.studio.stops, state.atlas.mst_scale);
+      const lkLabel = lk ? `L${String((tl.assignedLookIdx ?? 0) + 1).padStart(2, "0")} ${lk.name}` : "Studio Palette";
+      lines.push(
+        `| ${tl.name.replaceAll("|", "/")} | ${(tl.agency || "—").replaceAll("|", "/")} | ${lkLabel.replaceAll("|", "/")} | ${st[l]} | MST ${ev.nearestMst.level} · |ΔL*| ${ev.deltaL} | ${(tl.notes || "—").replaceAll("|", "/")} |`
+      );
+    });
+  }
+
   lines.push(
     ``,
     `## Epistemic Provenance & Ethical AI Reference Notice`,
@@ -922,8 +998,22 @@ function buildAgencyEmail() {
     return `${String(idx + 1).padStart(2, "0")}. ${lk.name} — ${eh.division[l]} (${eh.ageSpec[l]}), ${eh.heightSpec[l]}, ${eh.sampleSizeSpec}, Target ${lk.targetMstLabel} | Palette ${lk.stops.join(", ")} (ΔL* ${lk.metrics.dL}) | Lighting: ${eh.lightingMood[l]} ${eh.kelvin}`;
   });
 
+  const activeHolds = state.wall.talents.filter((x) => x.status !== "pass");
+  const holdLines = activeHolds.length
+    ? [
+        ``,
+        `CURRENT OPTION HOLDS (${activeHolds.length} — text metadata only):`,
+        ...activeHolds.map((tl) => {
+          const st = WALL_STATUS_META[tl.status] || WALL_STATUS_META.shortlist;
+          const lk = state.lineup[tl.assignedLookIdx] || state.lineup[0];
+          const lkLabel = lk ? `L${String((tl.assignedLookIdx ?? 0) + 1).padStart(2, "0")} ${lk.name}` : "Studio";
+          return `• [${st[l]}] ${tl.name} (${tl.agency || "Independent"}) → ${lkLabel}${tl.notes ? " — " + tl.notes : ""}`;
+        })
+      ]
+    : [];
+
   const footer = `\nNote: ${l === "ko" ? state.atlas.legal_ethics.fwa_note_ko : state.atlas.legal_ethics.fwa_note_en}\nGenerated locally via Chroma Casting Atelier.`;
-  return [header, ...metaBlock, ...lookLines, footer].join("\n");
+  return [header, ...metaBlock, ...lookLines, ...holdLines, footer].join("\n");
 }
 
 function renderAtlasModal() {
@@ -1106,17 +1196,289 @@ function handleSwatchImageFile(file) {
   reader.readAsDataURL(file);
 }
 
+function getActiveWallLook() {
+  if (state.lineup.length === 0) {
+    return {
+      name: state.studio.lookName || "Studio Swatch",
+      stops: [...state.studio.stops],
+      metrics: getCurrentStudioSpec().measured,
+      idx: -1
+    };
+  }
+  const idx = Math.max(0, Math.min(state.lineup.length - 1, state.wall.activeLookIdx));
+  state.wall.activeLookIdx = idx;
+  return { ...state.lineup[idx], idx };
+}
+
+function createWallTalentFromImageSrc({ src, name, agency = "", notes = "", status = "shortlist", assignedLookIdx = 0, isDemo = false }) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      // Create compact local read-only RGBA buffer for instant interactive Eyedropper sampling (never mutates photo)
+      const scale = Math.min(1, 220 / Math.max(img.width, img.height));
+      const bw = Math.max(24, Math.round(img.width * scale));
+      const bh = Math.max(24, Math.round(img.height * scale));
+      const c = document.createElement("canvas");
+      c.width = bw; c.height = bh;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, bw, bh);
+      const rgba = ctx.getImageData(0, 0, bw, bh).data;
+      // Default sample at upper-center face region (0.50, 0.28)
+      const sample = samplePatchFromRgba(rgba, bw, bh, 0.5, 0.28, 6);
+      resolve({
+        tid: "tl_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+        name,
+        agency,
+        notes,
+        status,
+        assignedLookIdx,
+        isDemo,
+        src,
+        sampleNx: 0.5,
+        sampleNy: 0.28,
+        sampledHex: sample.hex,
+        _rgba: rgba,
+        _bw: bw,
+        _bh: bh
+      });
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+async function handleWallFiles(fileList) {
+  const files = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
+  if (!files.length) return;
+  const activeIdx = Math.max(0, state.wall.activeLookIdx);
+  for (const file of files) {
+    const url = URL.createObjectURL(file);
+    const cleanName = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+    const tl = await createWallTalentFromImageSrc({
+      src: url,
+      name: cleanName,
+      agency: "Local Agency Digital",
+      status: "shortlist",
+      assignedLookIdx: activeIdx,
+      isDemo: false
+    });
+    if (tl) state.wall.talents.unshift(tl);
+  }
+  updateNavCounts();
+  renderWall();
+  renderBrief();
+  showToast(t("toastWallLoaded"));
+}
+
+async function loadWallDemoPlates() {
+  const demoDefs = [
+    { id: "21", agency: "Atelier Demo · Menswear", status: "confirmed", notes: "188 cm · Confirms EU 48 sample fit · MST 10 safeguard ready", lookIdx: 0 },
+    { id: "22", agency: "Atelier Demo · Curve", status: "opt1", notes: "176 cm · EU 44 sculptural drape · 1st Option held", lookIdx: Math.min(3, Math.max(0, state.lineup.length - 1)) },
+    { id: "23", agency: "Atelier Demo · Mature", status: "opt1", notes: "174 cm · Natural silver bob · Quiet-luxury campaign fit", lookIdx: 0 },
+    { id: "28", agency: "Atelier Demo · Seoul", status: "opt2", notes: "186 cm · Minimalist celadon tailoring", lookIdx: Math.min(1, Math.max(0, state.lineup.length - 1)) },
+    { id: "29", agency: "Atelier Demo · Non-Binary", status: "shortlist", notes: "177 cm · Broad sculptural L-XL couture presence", lookIdx: Math.min(5, Math.max(0, state.lineup.length - 1)) }
+  ];
+  const created = [];
+  for (const d of demoDefs) {
+    const arch = state.atlas.archetypes.find((a) => a.id === d.id);
+    if (!arch) continue;
+    const tl = await createWallTalentFromImageSrc({
+      src: arch.portrait_img,
+      name: `${arch.title} (Demo #${arch.id})`,
+      agency: d.agency,
+      notes: d.notes,
+      status: d.status,
+      assignedLookIdx: d.lookIdx,
+      isDemo: true
+    });
+    if (tl) created.push(tl);
+  }
+  state.wall.talents = created;
+  updateNavCounts();
+  renderWall();
+  renderBrief();
+  showToast(t("toastWallDemo"));
+}
+
+function renderWall() {
+  const l = state.lang;
+  // Populate Look Selector
+  const lookSel = $("#wall-look-select");
+  if (state.lineup.length) {
+    lookSel.innerHTML = state.lineup
+      .map((lk, i) => `<option value="${i}" ${i === state.wall.activeLookIdx ? "selected" : ""}>L${String(i + 1).padStart(2, "0")} · ${esc(lk.name)}</option>`)
+      .join("");
+  } else {
+    lookSel.innerHTML = `<option value="-1">${esc(state.studio.lookName || "Studio Swatch")}</option>`;
+  }
+  $("#wall-frame-mode").value = state.wall.frameMode;
+
+  const activeLook = getActiveWallLook();
+  $("#wall-stage-bar").innerHTML = `
+    <div class="look-swatches" style="margin:0;">${activeLook.stops.map((c) => `<span class="look-swatch" style="width:26px;height:16px;background:${c}" title="${c}"></span>`).join("")}</div>
+    <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);">
+      ΔL* <strong>${activeLook.metrics.dL}</strong> · L_avg <strong>${activeLook.metrics.L_avg}</strong> · C_avg <strong>${activeLook.metrics.C_avg}</strong> · b_avg <strong>${activeLook.metrics.b_avg >= 0 ? "+" : ""}${activeLook.metrics.b_avg}</strong>
+    </span>
+  `;
+
+  const grid = $("#wall-grid");
+  const filtered = state.wall.talents.filter(
+    (tl) => state.wall.statusFilter === "all" || tl.status === state.wall.statusFilter
+  );
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="panel" style="grid-column:1/-1;text-align:center;padding:42px 24px;">
+        <h3 class="panel-title" style="margin-bottom:6px;">${esc(t("wallEmptyTitle"))}</h3>
+        <p style="margin:0;color:var(--ink-muted);max-width:620px;margin-inline:auto;">${esc(t("wallEmptySub"))}</p>
+      </div>`;
+    return;
+  }
+
+  const mode = state.wall.frameMode;
+  const splitBg = `linear-gradient(135deg, ${activeLook.stops.join(", ")})`;
+
+  grid.innerHTML = filtered
+    .map((tl) => {
+      const ev = evaluateWallMatch(tl.sampledHex, activeLook.stops, state.atlas.mst_scale);
+      const st = WALL_STATUS_META[tl.status] || WALL_STATUS_META.shortlist;
+      const stageCls = mode === "split" ? "wall-stage mode-split" : mode === "neutral" ? "wall-stage mode-neutral" : "wall-stage";
+      const stageStyle = mode === "split" ? `background:${splitBg};` : "";
+      const railHtml =
+        mode === "strip"
+          ? `<div class="wall-swatch-rail">${activeLook.stops.map((c) => `<span style="background:${c}" title="${c}"></span>`).join("")}</div>`
+          : "";
+
+      const lookOpts = state.lineup.length
+        ? state.lineup
+            .map((lk, idx) => `<option value="${idx}" ${idx === tl.assignedLookIdx ? "selected" : ""}>L${String(idx + 1).padStart(2, "0")} ${esc(lk.name.slice(0, 26))}</option>`)
+            .join("")
+        : `<option value="0">Studio Swatch</option>`;
+
+      return `
+      <div class="wall-card" data-tid="${tl.tid}">
+        <div class="${stageCls}" style="${stageStyle}">
+          ${railHtml}
+          <div class="wall-photo-wrap" data-sample-tid="${tl.tid}" title="${esc(t("wallEyedropHint"))}">
+            <img src="${tl.src}" alt="${esc(tl.name)}" />
+            <div class="sample-reticle" style="left:${(tl.sampleNx * 100).toFixed(1)}%;top:${(tl.sampleNy * 100).toFixed(1)}%;background:${tl.sampledHex};"></div>
+            <span class="eyedrop-hint">${esc(t("wallEyedropHint"))}</span>
+          </div>
+        </div>
+        <div class="wall-card-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="status-pill ${st.cls}">${esc(st[l])}</span>
+            <button class="btn btn-sm btn-ghost" type="button" data-wall-rm="${tl.tid}">✕</button>
+          </div>
+
+          <div class="wall-metrics-row">
+            <span class="sample-dot" style="background:${tl.sampledHex}" title="Sampled ${tl.sampledHex} (L*=${ev.sampledLab.L})"></span>
+            <div>
+              <strong>MST ${ev.nearestMst.level}</strong> <span style="color:var(--ink-muted);">(ΔE00 ${ev.nearestMst.dE00})</span> ·
+              |ΔL*| <strong>${ev.deltaL}</strong> · avg ΔE00 <strong>${ev.avgDE}</strong>
+            </div>
+          </div>
+
+          <div class="spec-row ${ev.fitKey === "low_sep" ? "callout-warn" : ev.deepSafeguard.needed ? "callout-safeguard" : ""}" style="padding:8px 10px;font-size:12px;">
+            <strong>${esc(ev.fitLabel[l])}</strong> — ${esc(ev.fitNote[l])}
+            ${ev.deepSafeguard.needed ? `<div style="margin-top:4px;color:var(--tier-reviewed);">• ${esc(ev.deepSafeguard[l])}</div>` : ""}
+          </div>
+
+          <div class="form-2col">
+            <input class="input" style="padding:6px 8px;font-size:12px;" type="text" data-wall-field="name" data-wall-tid="${tl.tid}" value="${esc(tl.name)}" placeholder="Talent Name / Code" />
+            <input class="input" style="padding:6px 8px;font-size:12px;" type="text" data-wall-field="agency" data-wall-tid="${tl.tid}" value="${esc(tl.agency)}" placeholder="Agency" />
+          </div>
+
+          <div class="form-2col">
+            <select class="select" style="padding:6px 8px;font-size:12px;" data-wall-status="${tl.tid}">
+              ${Object.entries(WALL_STATUS_META)
+                .map(([k, v]) => `<option value="${k}" ${k === tl.status ? "selected" : ""}>${esc(v[l])}</option>`)
+                .join("")}
+            </select>
+            <select class="select" style="padding:6px 8px;font-size:12px;" data-wall-look="${tl.tid}">${lookOpts}</select>
+          </div>
+
+          <input class="input" style="padding:6px 8px;font-size:12px;" type="text" data-wall-field="notes" data-wall-tid="${tl.tid}" value="${esc(tl.notes)}" placeholder="Fit / walk / availability note…" />
+        </div>
+      </div>`;
+    })
+    .join("");
+
+  // Bind click-on-photo Eyedropper skin sampler (strictly local read-only RGBA read)
+  $$("[data-sample-tid]").forEach((wrap) => {
+    wrap.addEventListener("click", (e) => {
+      const tl = state.wall.talents.find((x) => x.tid === wrap.dataset.sampleTid);
+      if (!tl || !tl._rgba) return;
+      const rect = wrap.getBoundingClientRect();
+      const nx = Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width));
+      const ny = Math.max(0.02, Math.min(0.98, (e.clientY - rect.top) / rect.height));
+      const sampled = samplePatchFromRgba(tl._rgba, tl._bw, tl._bh, nx, ny, 6);
+      tl.sampleNx = nx;
+      tl.sampleNy = ny;
+      tl.sampledHex = sampled.hex;
+      renderWall();
+      renderBrief();
+      showToast(`${t("toastWallSampled")} (${sampled.hex})`);
+    });
+  });
+
+  $$("[data-wall-status]").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const tl = state.wall.talents.find((x) => x.tid === sel.dataset.wallStatus);
+      if (!tl) return;
+      tl.status = sel.value;
+      renderWall();
+      renderBrief();
+    });
+  });
+
+  $$("[data-wall-look]").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const tl = state.wall.talents.find((x) => x.tid === sel.dataset.wallLook);
+      if (!tl) return;
+      tl.assignedLookIdx = Number(sel.value);
+      renderBrief();
+    });
+  });
+
+  $$("[data-wall-field]").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      const tl = state.wall.talents.find((x) => x.tid === inp.dataset.wallTid);
+      if (!tl) return;
+      tl[inp.dataset.wallField] = inp.value;
+      renderBrief();
+    });
+  });
+
+  $$("[data-wall-rm]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = state.wall.talents.findIndex((x) => x.tid === btn.dataset.wallRm);
+      if (idx >= 0) {
+        const rm = state.wall.talents[idx];
+        if (!rm.isDemo && rm.src && rm.src.startsWith("blob:")) URL.revokeObjectURL(rm.src);
+        state.wall.talents.splice(idx, 1);
+        updateNavCounts();
+        renderWall();
+        renderBrief();
+      }
+    });
+  });
+}
+
 function switchWorkspace(ws) {
   state.workspace = ws;
   $$(".workspace").forEach((s) => s.classList.toggle("active", s.id === `ws-${ws}`));
   $$(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.ws === ws));
   if (ws === "lineup") renderLineup();
   if (ws === "brief") renderBrief();
+  if (ws === "wall") renderWall();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function updateNavCounts() {
   $("#nav-lineup-count").textContent = String(state.lineup.length);
+  const wc = $("#nav-wall-count");
+  if (wc) wc.textContent = String(state.wall.talents.length);
 }
 
 function renderAll() {
@@ -1125,6 +1487,7 @@ function renderAll() {
   renderStudio();
   renderLineup();
   renderBrief();
+  renderWall();
   updateNavCounts();
 }
 
@@ -1325,11 +1688,23 @@ function bindEvents() {
   });
 
   $("#btn-export-json").addEventListener("click", () => {
+    // Privacy guardrail: export text-only option holds metadata; NEVER serialize real model polaroids into JSON.
     const payload = {
-      schema: "chroma-casting-atelier-project-v1",
+      schema: "chroma-casting-atelier-project-v2",
       exported_at: new Date().toISOString(),
       briefMeta: state.briefMeta,
-      lineup: state.lineup.map(({ spec, ...rest }) => rest)
+      lineup: state.lineup.map(({ spec, ...rest }) => rest),
+      optionHoldsMetadata: state.wall.talents
+        .filter((x) => x.status !== "pass")
+        .map(({ name, agency, status, assignedLookIdx, sampledHex, notes, isDemo }) => ({
+          name,
+          agency,
+          status,
+          assignedLookIdx,
+          sampledHex,
+          notes,
+          isDemo
+        }))
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
@@ -1338,6 +1713,49 @@ function bindEvents() {
     a.click();
     URL.revokeObjectURL(a.href);
   });
+
+  // Workspace 04: Casting Wall events
+  const wdz = $("#wall-dropzone");
+  const wfi = $("#wall-file-input");
+  $("#btn-wall-choose").addEventListener("click", () => wfi.click());
+  wfi.addEventListener("change", (e) => {
+    handleWallFiles(e.target.files);
+    wfi.value = "";
+  });
+  wdz.addEventListener("dragover", (e) => { e.preventDefault(); wdz.classList.add("dragover"); });
+  wdz.addEventListener("dragleave", () => wdz.classList.remove("dragover"));
+  wdz.addEventListener("drop", (e) => {
+    e.preventDefault();
+    wdz.classList.remove("dragover");
+    handleWallFiles(e.dataTransfer.files);
+  });
+  $("#wall-look-select").addEventListener("change", (e) => {
+    state.wall.activeLookIdx = Number(e.target.value);
+    renderWall();
+  });
+  $("#wall-frame-mode").addEventListener("change", (e) => {
+    state.wall.frameMode = e.target.value;
+    renderWall();
+  });
+  $("#btn-wall-demo").addEventListener("click", loadWallDemoPlates);
+  $("#btn-wall-clear").addEventListener("click", () => {
+    state.wall.talents.forEach((tl) => {
+      if (!tl.isDemo && tl.src && tl.src.startsWith("blob:")) URL.revokeObjectURL(tl.src);
+    });
+    state.wall.talents = [];
+    updateNavCounts();
+    renderWall();
+    renderBrief();
+    showToast(t("toastWallCleared"));
+  });
+  $("#btn-wall-to-brief").addEventListener("click", () => switchWorkspace("brief"));
+  $$("#wall-status-filters [data-wstatus]").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.wall.statusFilter = b.dataset.wstatus;
+      $$("#wall-status-filters [data-wstatus]").forEach((x) => x.classList.toggle("btn-primary", x === b));
+      renderWall();
+    })
+  );
 
   const imp = $("#import-json-input");
   $("#btn-import-json").addEventListener("click", () => imp.click());
