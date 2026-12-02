@@ -32,15 +32,23 @@ for (const m of atlas.mst_scale) {
 }
 console.log("PASS 1/5: All 10 official MST shades match Python CIE D65 CIELAB & ITA° within <=0.1.");
 
-// 2. Verify all 20 seed archetypes CIELAB parity
-assert.equal(atlas.archetypes.length, 20, "Must contain 20 seed archetypes");
+// 2. Verify all 30 archetypes CIELAB parity + complete MST 1-10 coverage
+assert.equal(atlas.archetypes.length, 30, "Must contain 30 multi-division archetypes (20 seed + 10 Phase 2 expansion)");
+const coveredMst = new Set();
+const genders = new Set();
 for (const a of atlas.archetypes) {
   const m = analyzePalette(a.stops);
   assert.ok(Math.abs(m.dL - a.cielab.dL) <= 0.2, `Archetype ${a.id} dL mismatch: ${m.dL} vs ${a.cielab.dL}`);
   assert.ok(Math.abs(m.C_avg - a.cielab.C_avg) <= 0.2, `Archetype ${a.id} C_avg mismatch`);
   assert.ok(Math.abs(m.b_span - a.cielab.b_span) <= 0.2, `Archetype ${a.id} b_span mismatch`);
+  for (let lv = a.mst_range[0]; lv <= a.mst_range[1]; lv++) coveredMst.add(lv);
+  genders.add(a.gender_presentation);
 }
-console.log("PASS 2/5: All 20 seed archetypes match Python CIELAB metrics within <=0.2.");
+for (let lv = 1; lv <= 10; lv++) {
+  assert.ok(coveredMst.has(lv), `Missing MST level ${lv} in 30-model atlas`);
+}
+assert.ok(genders.has("womenswear") && genders.has("menswear") && genders.has("nonbinary"), "Must cover all 3 gender presentations");
+console.log("PASS 2/5: All 30 archetypes match Python CIELAB within <=0.2 and cover complete MST 1-10 + all 3 divisions.");
 
 // 3. Verify exact Sharma et al. (2005) CIEDE2000 reference pair #1 (expected 2.0425 -> 2.04)
 const dE_ref = ciede2000(
@@ -74,21 +82,36 @@ const exL = extracted.map((x) => hexToLab(x).L);
 assert.ok(exL.every((v, i) => i === 0 || v >= exL[i - 1]), `Extracted palette not sorted dark->light: ${exL}`);
 console.log(`PASS 4/5: Deterministic CIELAB k-means++ swatch extractor verified (${extracted.join(" -> ")}).`);
 
-// 5. Verify Casting Spec self-match (01 Indigo hour must match #1 = 01 Indigo hour with >= 95% similarity) + Lineup Audit
+// 5. Verify Casting Spec division-aware matching + self-match (01 Indigo hour under womenswear & 21 Obsidian Tailoring under menswear) + Lineup Audit
 const a01 = atlas.archetypes[0];
 const spec01 = computeCastingSpec({
   stops: a01.stops,
   fabricKey: "matte_wool",
   lightingKey: "editorial_strobe",
-  genderKey: "menswear",
-  ageKey: "mature_40_60",
+  genderKey: "womenswear",
+  ageKey: "core_25_35",
   frameKey: "runway_tall",
+  matchScope: "division",
   mstScale: atlas.mst_scale,
   archetypes: atlas.archetypes
 });
 assert.equal(spec01.nearestArchetypes[0].archetype.id, "01", "Self-palette must rank 01 Indigo hour #1");
 assert.ok(spec01.nearestArchetypes[0].similarity >= 95, `Expected >=95% self-match, got ${spec01.nearestArchetypes[0].similarity}%`);
-assert.ok(spec01.editorialHeuristic.sampleSizeSpec.includes("EU 46–48"), "Menswear sizing must reflect EU 46-48");
+
+const a21 = atlas.archetypes.find((x) => x.id === "21");
+const spec21 = computeCastingSpec({
+  stops: a21.stops,
+  fabricKey: "matte_wool",
+  lightingKey: "editorial_strobe",
+  genderKey: "menswear",
+  ageKey: "mature_40_60",
+  frameKey: "runway_tall",
+  matchScope: "division",
+  mstScale: atlas.mst_scale,
+  archetypes: atlas.archetypes
+});
+assert.equal(spec21.nearestArchetypes[0].archetype.gender_presentation, "menswear", "Division match must return menswear plates");
+assert.ok(spec21.editorialHeuristic.sampleSizeSpec.includes("EU 46–48"), "Menswear sizing must reflect EU 46-48");
 
 const audit = auditLineup(
   [

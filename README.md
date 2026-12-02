@@ -23,9 +23,14 @@ In fashion pre-production, vague verbal prompts ("moody", "sharp", "effortless")
 - **NDA-Safe Local Execution:** Plain ES modules and HTML5 Canvas run 100% client-side with zero backend or analytics. Unreleased SS/FW garment photos stay strictly on your device.
 - **No Real Likenesses / NY Fashion Workers Act Compliance:** All 20 seed visual plates are fictional synthetic archetypes ported from our companion archive (`textured-gradient-models`). This tool never scrapes, swaps, or generates digital replicas of real models, respecting the New York Fashion Workers Act (NY Labor Law Article 36, effective June 19, 2025).
 
-## Modular Multi-Division Architecture
+## Full 30-Model Multi-Division Casting Atlas (Phase 2 — MST 1–10 Complete)
 
-The spec calculator and brief engine natively support **Womenswear**, **Menswear**, and **Non-Binary / Fluid** divisions across **Emerging (18–25)**, **Core (25–35)**, and **Mature (40–60+)** age brackets and full **MST 1–10** skin tones. The bundled `data/atlas.json` (`schema_version: 2.0.0`) ships with the verified 20-archetype womenswear seed pack (`MST 1–9`) and accepts drop-in JSON expansion packs for Menswear, Non-Binary, Mature, Curve, and MST 10 plates without modifying application code.
+Both the spec calculator and the bundled visual reference atlas (`data/atlas.json`, `schema_version: 2.1.0`, **60 studio cuts = 30 portraits + 30 head-to-toe full-body shots**) span **all 10 official Monk Skin Tone levels (MST 1–10)** and all major fashion casting divisions:
+
+- **Seed Editorial Pack (`01–20`):** 20 original womenswear editorial archetypes ported from `textured-gradient-models` (`MST 1–9`).
+- **Phase 2 Multi-Division Expansion Pack (`21–30`):** 10 new original archetypes crafted directly for Chroma Casting Atelier covering **Menswear** (`21 Obsidian Tailoring · MST 10`, `24 Basalt Monolith · Mature 50s · MST 7`, `26 Ochre Travertine · MST 5–6`, `28 Celadon Mist · MST 3–4`), **Non-Binary / Fluid** (`25 Chrome Organza · MST 1–2`, `27 Cobalt Lacquer · MST 9–10`, `29 Oxblood Velvet · Curve L–XL · MST 4–5`), **Mature 50s–60s Womenswear** (`23 Silvered Wool · MST 2–3`, `30 Saffron Linen · MST 8`), and **Curve / Plus Couture** (`22 Terracotta Loom · EU 42–46 · MST 7`).
+
+In Workspace 01, switching **Match Division / All 30** aligns Top-3 visual matching directly to your active division (`Womenswear`, `Menswear`, `Non-Binary`) and age bracket (`Mature 40–60+`), while the **Casting Atlas (30)** browser filters simultaneously by division/persona and MST 1–10 tonal band.
 
 ## Running Locally
 

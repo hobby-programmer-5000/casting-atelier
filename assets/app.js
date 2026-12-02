@@ -52,7 +52,9 @@ const state = {
   workspace: "studio",
   atlas: null,
   matchView: "fullbody",
+  matchScope: "division",
   atlasFilter: "all",
+  atlasMstFilter: "all",
   uploadedThumb: null,
   studio: {
     stops: ["#23264F", "#4B3D6B", "#826B97", "#DBA29E", "#F4CD9E"],
@@ -163,9 +165,11 @@ function createLookFromArchetype(arch, opts = {}) {
     resort: "balanced_lookbook"
   };
   const fabricKey = opts.fabricKey || fabricMap[arch.fabric_family] || "matte_wool";
-  const frameKey = opts.frameKey || (arch.id === "16" ? "curve_sculptural" : frameMap[arch.division_key] || "balanced_lookbook");
-  const genderKey = opts.genderKey || "womenswear";
-  const ageKey = opts.ageKey || "core_25_35";
+  const frameKey =
+    opts.frameKey ||
+    (arch.frame_tag === "curve" ? "curve_sculptural" : arch.frame_tag === "petite" ? "petite_beauty" : frameMap[arch.division_key] || "balanced_lookbook");
+  const genderKey = opts.genderKey || arch.gender_presentation || "womenswear";
+  const ageKey = opts.ageKey || arch.age_band || "core_25_35";
   const lightingKey = opts.lightingKey || (arch.id === "04" || arch.id === "18" ? "split_gel" : arch.id === "06" ? "chiaroscuro_lowkey" : "editorial_strobe");
 
   const spec = computeCastingSpec({
@@ -175,13 +179,14 @@ function createLookFromArchetype(arch, opts = {}) {
     genderKey,
     ageKey,
     frameKey,
+    matchScope: state.matchScope,
     mstScale: state.atlas.mst_scale,
     archetypes: state.atlas.archetypes
   });
 
   return {
     uid: "lk_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
-    name: opts.name || `${arch.title} (${arch.division_key.toUpperCase()})`,
+    name: opts.name || `${arch.title} (${genderKey.toUpperCase()})`,
     notes: opts.notes || arch.texture_translation,
     stops: [...arch.stops],
     fabricKey,
@@ -200,22 +205,14 @@ function createLookFromArchetype(arch, opts = {}) {
 }
 
 function loadDemoCapsule(kind) {
+  // Multi-division & full MST 1-10 inclusive show arcs using Phase 2 30-model atlas
   const ids = kind === "aw"
-    ? ["06", "02", "13", "04", "18", "16", "19", "20"]
-    : ["12", "07", "11", "09", "14", "10"];
-  const genderCycle = kind === "aw"
-    ? ["womenswear", "menswear", "nonbinary", "womenswear", "nonbinary", "womenswear", "menswear", "womenswear"]
-    : ["womenswear", "womenswear", "nonbinary", "menswear", "womenswear", "womenswear"];
-  const ageCycle = kind === "aw"
-    ? ["core_25_35", "mature_40_60", "emerging_18_25", "core_25_35", "emerging_18_25", "mature_40_60", "core_25_35", "core_25_35"]
-    : ["emerging_18_25", "core_25_35", "core_25_35", "mature_40_60", "emerging_18_25", "core_25_35"];
+    ? ["25", "23", "04", "29", "24", "02", "20", "21"]
+    : ["12", "28", "26", "22", "30", "27"];
 
-  state.lineup = ids.map((id, idx) => {
+  state.lineup = ids.map((id) => {
     const arch = state.atlas.archetypes.find((a) => a.id === id);
-    return createLookFromArchetype(arch, {
-      genderKey: genderCycle[idx],
-      ageKey: ageCycle[idx]
-    });
+    return createLookFromArchetype(arch);
   });
   saveLocal();
   renderAll();
@@ -262,11 +259,16 @@ function populateSelects() {
   $("#sel-mst-strategy").value = state.studio.mstStrategy;
 
   const seedSel = $("#seed-select");
+  const seed20 = state.atlas.archetypes.filter((a) => a.pack === "seed-womenswear-20");
+  const exp10 = state.atlas.archetypes.filter((a) => a.pack === "atelier-expansion-10");
+  const optHtml = (a) => `<option value="${a.id}">${a.id}/30 · ${esc(a.title)} (${esc(a.gender_presentation)} · MST ${a.mst_range[0] === a.mst_range[1] ? a.mst_range[0] : a.mst_range.join("–")})</option>`;
   seedSel.innerHTML =
     `<option value="">${esc(t("seedSelectPlaceholder"))}</option>` +
-    state.atlas.archetypes
-      .map((a) => `<option value="${a.id}">${a.id}/20 · ${esc(a.title)} (${esc(a.effect_seed.split("(")[0].trim())})</option>`)
-      .join("");
+    `<optgroup label="${l === "ko" ? "Phase 2 확장팩 (21–30: 남성복·논바이너리·시니어·커브·MST 7&10)" : "Phase 2 Expansion (21–30: Menswear · Non-Binary · Mature · Curve · MST 7 & 10)"}">` +
+    exp10.map(optHtml).join("") +
+    `</optgroup><optgroup label="${l === "ko" ? "시드 그라데이션 (01–20: 여성 에디토리얼)" : "Seed Gradients (01–20: Womenswear Editorial)"}">` +
+    seed20.map(optHtml).join("") +
+    `</optgroup>`;
 }
 
 function renderSeasonalPresets() {
@@ -385,6 +387,7 @@ function getCurrentStudioSpec() {
     genderKey: state.studio.genderKey,
     ageKey: state.studio.ageKey,
     frameKey: state.studio.frameKey,
+    matchScope: state.matchScope,
     mstScale: state.atlas.mst_scale,
     archetypes: state.atlas.archetypes
   });
@@ -484,16 +487,17 @@ function renderStudio() {
     </div>
   `;
 
-  // Nearest 3 visual seed archetypes
+  // Nearest 3 visual archetypes (30-model atlas)
   $("#nearest-matches").innerHTML = spec.nearestArchetypes
     .map(({ archetype: a, similarity }) => {
       const imgSrc = state.matchView === "portrait" ? a.portrait_img : a.fullbody_img;
       const mstTxt = a.mst_range[0] === a.mst_range[1] ? `MST ${a.mst_range[0]}` : `MST ${a.mst_range[0]}–${a.mst_range[1]}`;
+      const badgeTag = a.age_band === "mature_40_60" ? "MATURE" : a.frame_tag === "curve" ? "CURVE" : a.gender_presentation.toUpperCase();
       return `
       <div class="comp-card">
         <div class="comp-media">
-          <img src="${imgSrc}" alt="${esc(a.title)} editorial seed reference" loading="lazy" />
-          <span class="match-pill">${similarity}% ${l === "ko" ? "유사" : "match"} · ${a.id}/20</span>
+          <img src="${imgSrc}" alt="${esc(a.title)} editorial casting reference" loading="lazy" />
+          <span class="match-pill">${similarity}% ${l === "ko" ? "유사" : "match"} · ${a.id}/30 · ${badgeTag}</span>
         </div>
         <div class="comp-body">
           <h3 class="comp-title">${esc(a.title)}</h3>
@@ -924,30 +928,49 @@ function buildAgencyEmail() {
 
 function renderAtlasModal() {
   const l = state.lang;
-  const list = state.atlas.archetypes.filter(
-    (a) => state.atlasFilter === "all" || a.division_key === state.atlasFilter
-  );
-  $("#atlas-grid").innerHTML = list
-    .map((a) => {
-      const mstTxt = a.mst_range[0] === a.mst_range[1] ? `MST ${a.mst_range[0]}` : `MST ${a.mst_range[0]}–${a.mst_range[1]}`;
-      return `
-      <div class="comp-card">
-        <div class="comp-media">
-          <img src="${a.portrait_img}" alt="${esc(a.title)}" loading="lazy" />
-          <span class="match-pill">${a.id}/20 · ${esc(a.division_key.toUpperCase())}</span>
-        </div>
-        <div class="comp-body">
-          <h3 class="comp-title" style="font-size:17px;">${esc(a.title)}</h3>
-          <div class="comp-meta">${a.height_cm} cm (${a.height_imperial}) · ${mstTxt}</div>
-          <div class="look-swatches">${a.stops.map((c) => `<span class="look-swatch" style="background:${c}"></span>`).join("")}</div>
-          <div class="comp-actions">
-            <button class="btn btn-sm" type="button" data-atlas-inspect="${a.id}">${esc(t("btnInspect"))}</button>
-            <button class="btn btn-sm btn-primary" type="button" data-atlas-push="${a.id}">${esc(t("btnQuickAdd"))}</button>
-          </div>
-        </div>
-      </div>`;
-    })
-    .join("");
+  const list = state.atlas.archetypes.filter((a) => {
+    const f = state.atlasFilter;
+    const divOk =
+      f === "all" ||
+      (f === "womenswear" && a.gender_presentation === "womenswear") ||
+      (f === "menswear" && a.gender_presentation === "menswear") ||
+      (f === "nonbinary" && a.gender_presentation === "nonbinary") ||
+      (f === "mature" && a.age_band === "mature_40_60") ||
+      (f === "curve" && a.frame_tag === "curve");
+    const mf = state.atlasMstFilter;
+    const [lo, hi] = a.mst_range;
+    const mstOk =
+      mf === "all" ||
+      (mf === "light" && lo <= 3) ||
+      (mf === "medium" && hi >= 4 && lo <= 6) ||
+      (mf === "deep" && hi >= 7);
+    return divOk && mstOk;
+  });
+
+  $("#atlas-grid").innerHTML = list.length
+    ? list
+        .map((a) => {
+          const mstTxt = a.mst_range[0] === a.mst_range[1] ? `MST ${a.mst_range[0]}` : `MST ${a.mst_range[0]}–${a.mst_range[1]}`;
+          const tag = a.age_band === "mature_40_60" ? "MATURE" : a.frame_tag === "curve" ? "CURVE" : a.gender_presentation.toUpperCase();
+          return `
+          <div class="comp-card">
+            <div class="comp-media">
+              <img src="${a.portrait_img}" alt="${esc(a.title)}" loading="lazy" />
+              <span class="match-pill">${a.id}/30 · ${tag}</span>
+            </div>
+            <div class="comp-body">
+              <h3 class="comp-title" style="font-size:17px;">${esc(a.title)}</h3>
+              <div class="comp-meta">${a.height_cm} cm (${a.height_imperial}) · ${mstTxt}</div>
+              <div class="look-swatches">${a.stops.map((c) => `<span class="look-swatch" style="background:${c}"></span>`).join("")}</div>
+              <div class="comp-actions">
+                <button class="btn btn-sm" type="button" data-atlas-inspect="${a.id}">${esc(t("btnInspect"))}</button>
+                <button class="btn btn-sm btn-primary" type="button" data-atlas-push="${a.id}">${esc(t("btnQuickAdd"))}</button>
+              </div>
+            </div>
+          </div>`;
+        })
+        .join("")
+    : `<div style="grid-column:1/-1;text-align:center;padding:32px;color:var(--ink-muted);">${l === "ko" ? "선택한 조건에 맞는 아키타입이 없습니다." : "No archetypes match the active division + MST filters."}</div>`;
 
   $$("[data-atlas-inspect]").forEach((b) =>
     b.addEventListener("click", () => {
@@ -971,7 +994,7 @@ function openCompModal(id) {
   if (!arch) return;
   const l = state.lang;
   const mstTxt = arch.mst_range[0] === arch.mst_range[1] ? `MST ${arch.mst_range[0]}` : `MST ${arch.mst_range[0]}–${arch.mst_range[1]}`;
-  $("#comp-modal-title").textContent = `${arch.id}/20 · ${arch.title} — ${arch.casting_category}`;
+  $("#comp-modal-title").textContent = `${arch.id}/30 · ${arch.title} — ${arch.casting_category}`;
 
   $("#comp-modal-body").innerHTML = `
     <div class="comp-modal-split">
@@ -1020,6 +1043,8 @@ function openCompModal(id) {
 
   $("#comp-load-studio").addEventListener("click", () => {
     state.studio.stops = [...arch.stops];
+    state.studio.genderKey = arch.gender_presentation || "womenswear";
+    state.studio.ageKey = arch.age_band || "core_25_35";
     state.studio.lookName = `${arch.title} — Custom Study`;
     state.studio.lookNotes = arch.texture_translation;
     state.uploadedThumb = arch.fullbody_img;
@@ -1136,6 +1161,8 @@ function bindEvents() {
     const arch = state.atlas.archetypes.find((a) => a.id === e.target.value);
     if (!arch) return;
     state.studio.stops = [...arch.stops];
+    state.studio.genderKey = arch.gender_presentation || "womenswear";
+    state.studio.ageKey = arch.age_band || "core_25_35";
     state.studio.lookName = `${arch.title} (${arch.effect_seed.split("(")[0].trim()})`;
     state.studio.lookNotes = arch.texture_translation;
     state.uploadedThumb = arch.fullbody_img;
@@ -1185,6 +1212,19 @@ function bindEvents() {
 
   $("#btn-add-lineup").addEventListener("click", addCurrentStudioToLineup);
 
+  $("#match-scope-div").addEventListener("click", () => {
+    state.matchScope = "division";
+    $("#match-scope-div").classList.add("btn-primary");
+    $("#match-scope-all").classList.remove("btn-primary");
+    renderStudio();
+  });
+  $("#match-scope-all").addEventListener("click", () => {
+    state.matchScope = "all";
+    $("#match-scope-all").classList.add("btn-primary");
+    $("#match-scope-div").classList.remove("btn-primary");
+    renderStudio();
+  });
+
   $("#match-view-portrait").addEventListener("click", () => {
     state.matchView = "portrait";
     $("#match-view-portrait").classList.add("btn-primary");
@@ -1218,6 +1258,13 @@ function bindEvents() {
     b.addEventListener("click", () => {
       state.atlasFilter = b.dataset.div;
       $$("#atlas-filters [data-div]").forEach((x) => x.classList.toggle("btn-primary", x === b));
+      renderAtlasModal();
+    })
+  );
+  $$("#atlas-mst-filters [data-mst]").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.atlasMstFilter = b.dataset.mst;
+      $$("#atlas-mst-filters [data-mst]").forEach((x) => x.classList.toggle("btn-primary", x === b));
       renderAtlasModal();
     })
   );

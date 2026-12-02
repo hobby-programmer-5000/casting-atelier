@@ -433,6 +433,341 @@ STUDIO_META = {
     },
 }
 
+# Phase 2 Expansion Pack (21-30): Original Chroma Casting Atelier multi-division editorial plates
+# Fills Menswear (4), Non-Binary/Fluid (3), Mature 40-60+ (3), Curve/Plus (2), and MST 7 & MST 10.
+EXPANSION_10 = [
+    {
+        "id": "21",
+        "slug": "obsidian_tailoring",
+        "title": "Obsidian Tailoring",
+        "gender_presentation": "menswear",
+        "age_band": "core_25_35",
+        "frame_tag": "runway",
+        "division_key": "runway",
+        "casting_category": "Menswear Architectural Runway",
+        "height_cm": 188,
+        "mst_range": [10, 10],
+        "stops": ["#0B0C10", "#1E222B", "#49505F", "#9BA1AE", "#E4E6EB"],
+        "effect_seed": "brushed mohair wool (monochrome tailoring)",
+        "fabric_family": "twill_wool",
+        "profile": "dark->light",
+        "sample_frame": {"en": "Menswear Tall Runway · EU 48 / US 38 / KR 100", "ko": "남성 장신 런웨이 · EU 48 / US 38 / KR 100"},
+        "body": "Statuesque 188 cm linear menswear runway frame with crisp broad shoulders and long tailored trouser drape",
+        "skin": "MST 10, deepest obsidian ebony with warm-neutral satin highlight sheen along cheekbones (zero gray flashback)",
+        "face": "Sculpted angular bone structure, high cheekbones, calm commanding dark eyes, neat short sculpted natural fade",
+        "texture_translation": "Double-breasted charcoal-to-obsidian brushed wool-mohair overcoat over crisp chalk-silver silk collared shirt and wide pleated wool trousers",
+        "lighting_hmu": {
+            "en": "5400K controlled parabolic key + warm champagne rim preserving dimensional MST 10 sheen without gray cast; hydrated oil-free satin skin prep, zero titanium-dioxide matte powder.",
+            "ko": "5400K 파라볼릭 키 + 회색 백탁 없이 MST 10 피부 입체감을 살리는 웜 샴페인 림라이트; 유분 밸런스를 맞춘 새틴 피부 프렙, 티타늄디옥사이드 파우더 배제."
+        },
+        "movement": {
+            "en": "Unflinching vertical runway stride with locked double-breasted shoulder plane and minimal arm swing.",
+            "ko": "더블브레스티드 어깨선을 수직으로 고정한 흔들림 없는 런웨이 워킹과 절제된 팔 스윙."
+        },
+        "avoid": {
+            "en": "Avoid cool 6500K flat frontal fill or chalky matte powder that lifts MST 10 shadows into dull gray.",
+            "ko": "MST 10 암부를 탁한 회색으로 띄우는 6500K 플랫 정면 필과 백탁 매트 파우더 절대 회피."
+        },
+    },
+    {
+        "id": "22",
+        "slug": "terracotta_loom",
+        "title": "Terracotta Loom",
+        "gender_presentation": "womenswear",
+        "age_band": "core_25_35",
+        "frame_tag": "curve",
+        "division_key": "resort",
+        "casting_category": "Curve & Sculptural Couture Editorial",
+        "height_cm": 176,
+        "mst_range": [7, 7],
+        "stops": ["#2B1610", "#6B3422", "#A85434", "#D9936A", "#F2D3B3"],
+        "effect_seed": "hand-loomed slub silk-linen (warm mineral)",
+        "fabric_family": "heavy_boucle",
+        "profile": "dark->light",
+        "sample_frame": {"en": "Curve Couture · EU 42–46 / US 12–14 / KR 77–88", "ko": "커브 꾸뛰르 · EU 42–46 / US 12–14 / KR 77–88"},
+        "body": "Sculptural curvilinear EU 44 hourglass couture build carrying heavy hand-loomed belted silk-linen with grounded authority",
+        "skin": "MST 7, rich warm chestnut-bronze with luminous golden-satin finish and authentic natural skin texture",
+        "face": "Expressive warm dark almond eyes, defined sculpted cheekbones, natural full brows, satin warm-terracotta lips, glossy voluminous espresso waves",
+        "texture_translation": "Architectural belted hand-loomed terracotta-to-burnt-sienna raw silk-linen coat dress with wide shawl collar and espresso slingback heels",
+        "lighting_hmu": {
+            "en": "Raking 3800K golden-afternoon studio key + warm amber reflector fill emphasizing slub weave depth and MST 7 golden luminosity.",
+            "ko": "핸드룸 직조 요철과 MST 7의 골든 광채를 함께 살리는 3800K 골든아워 사광 키 + 웜 앰버 반사판."
+        },
+        "movement": {
+            "en": "Confident sculptural waist-axis turns allowing heavy linen wrap skirt to swing cleanly.",
+            "ko": "묵직한 리넨 랩 스커트의 볼륨감이 살아나는 여유롭고 당당한 웨이스트 턴."
+        },
+        "avoid": {
+            "en": "Avoid cool fluorescent green-blue bounce that muddies burnt-sienna terracotta and dulls MST 7 warmth.",
+            "ko": "번트 시에나 원단과 MST 7 피부의 온기를 탁하게 만드는 쿨 형광·시안 반사광 회피."
+        },
+    },
+    {
+        "id": "23",
+        "slug": "silvered_wool",
+        "title": "Silvered Wool",
+        "gender_presentation": "womenswear",
+        "age_band": "mature_40_60",
+        "frame_tag": "mature",
+        "division_key": "runway",
+        "casting_category": "Mature Quiet-Luxury Editorial (55–62)",
+        "height_cm": 174,
+        "mst_range": [2, 3],
+        "stops": ["#1A1D24", "#464C57", "#8B9099", "#C6C7C9", "#F0EFEA"],
+        "effect_seed": "brushed pearl cashmere (quiet monochrome)",
+        "fabric_family": "matte_wool",
+        "profile": "dark->light",
+        "sample_frame": {"en": "Mature Tailored · EU 36–38 / US 4–6 / KR 55–66", "ko": "머추어 테일러드 · EU 36–38 / US 4–6 / KR 55–66"},
+        "body": "Poised mature 174 cm editorial frame with serene upright posture suited to fluid cashmere layering and wide wool tailoring",
+        "skin": "MST 2–3, clear neutral-cool ivory retaining authentic natural eye-corner expression lines in soft velvet-satin finish",
+        "face": "Distinguished mature bone structure aged 56–60, natural silver-white sleek chin-length bob, calm pale hazel-gray eyes, muted rose-taupe satin lips",
+        "texture_translation": "Sculptural brushed pearl-gray shawl-lapel cashmere long overcoat over fine warm-ivory turtleneck, fluid ivory wool trousers, and charcoal leather loafers",
+        "lighting_hmu": {
+            "en": "Large soft 5600K north-window diffusion modeling natural silver hair sheen and authentic fine lines gently (zero heavy matte baking).",
+            "ko": "은발 광택과 자연스러운 표정 주름을 품격 있게 담아내는 5600K 대형 북창 디퓨전(과한 매트 파우더·인위적 블러 금지)."
+        },
+        "movement": {
+            "en": "Calm, unhurried gallery stride with hands resting naturally in cashmere pockets and direct self-assured gaze.",
+            "ko": "코트 포켓에 자연스럽게 손을 얹은 여유로운 갤러리 워킹과 흔들림 없는 시선."
+        },
+        "avoid": {
+            "en": "Avoid heavy skin-smoothing retouching or harsh low-angle strobes that undermine quiet-luxury authenticity.",
+            "ko": "콰이어트 럭셔리의 진정성을 해치는 과도한 주름 블러 리터칭이나 날카로운 로우앵글 직광 회피."
+        },
+    },
+    {
+        "id": "24",
+        "slug": "basalt_monolith",
+        "title": "Basalt Monolith",
+        "gender_presentation": "menswear",
+        "age_band": "mature_40_60",
+        "frame_tag": "mature",
+        "division_key": "runway",
+        "casting_category": "Mature Menswear Heritage Tailoring (50–58)",
+        "height_cm": 184,
+        "mst_range": [7, 7],
+        "stops": ["#161412", "#3C352E", "#75685A", "#B5A48F", "#E5DACB"],
+        "effect_seed": "double-faced basalt & camel wool",
+        "fabric_family": "matte_wool",
+        "profile": "dark->light",
+        "sample_frame": {"en": "Mature Menswear Tailored · EU 50 / US 40 / KR 100–105", "ko": "머추어 남성 테일러드 · EU 50 / US 40 / KR 100–105"},
+        "body": "Commanding broad-shouldered 184 cm mature menswear silhouette built for heavy double-faced heritage coats and pleated wool tailoring",
+        "skin": "MST 7, rich warm chestnut-bronze retaining authentic natural pores and distinguished mature character lines",
+        "face": "Strong mature facial structure aged 52–57, close-cropped salt-and-pepper hair, neatly tailored silver-flecked beard, steady warm dark eyes",
+        "texture_translation": "Double-faced basalt-espresso and sandstone-camel raw wool long overcoat over matte espresso merino turtleneck, pleated charcoal trousers, and espresso derby boots",
+        "lighting_hmu": {
+            "en": "Directional 4800K medium softbox + warm sandstone bounce preserving MST 7 warmth and tactile double-faced wool lapel separation.",
+            "ko": "MST 7 피부 온기와 더블페이스 울 라펠 질감을 분리해 주는 4800K 디렉셔널 소프트박스 + 웜 샌드스톤 바운스."
+        },
+        "movement": {
+            "en": "Grounded measured stance with poised stillness and authoritative heritage campaign presence.",
+            "ko": "헤리티지 캠페인에 어울리는 단단한 무게중심과 차분한 정적 스탠스."
+        },
+        "avoid": {
+            "en": "Avoid flat over-lit commercial ring lights or cold white fill that washes out beard silvering and MST 7 depth.",
+            "ko": "수염의 실버 텍스처와 MST 7 깊이를 날려버리는 평면 링라이트·차가운 화이트 필 회피."
+        },
+    },
+    {
+        "id": "25",
+        "slug": "chrome_organza",
+        "title": "Chrome Organza",
+        "gender_presentation": "nonbinary",
+        "age_band": "emerging_18_25",
+        "frame_tag": "avant",
+        "division_key": "avant",
+        "casting_category": "Non-Binary Avant-Garde Tech Editorial",
+        "height_cm": 181,
+        "mst_range": [1, 2],
+        "stops": ["#0E1118", "#2B364A", "#7A8EA8", "#C4D3DF", "#EDF2F5"],
+        "effect_seed": "translucent liquid-mercury organza",
+        "fabric_family": "technical_organza",
+        "profile": "dark->light",
+        "sample_frame": {"en": "Non-Binary Elongated · EU 36–46 / S–M Fluid Frame", "ko": "논바이너리 롱라인 · EU 36–46 / S–M 플루이드 프레임"},
+        "body": "Elongated angular androgynous 181 cm linear silhouette suited to sheer structured architectural layering",
+        "skin": "MST 1–2, ultra-cool translucent porcelain with crisp glass-satin specular highlight along angular cheekbones",
+        "face": "Razor-sharp androgynous East Asian / Eurasian bone structure, clean straight brows, cool piercing dark eyes, bare natural lips, slicked wet-look cropped black hair",
+        "texture_translation": "Translucent silver-slate technical organza long trench coat with standing collar layered over matte obsidian turtleneck, wide black trousers, and square-toe boots",
+        "lighting_hmu": {
+            "en": "6200K crisp frontal beauty dish + metallic silver-blue edge rim lighting to illuminate translucent organza overlaps.",
+            "ko": "반투명 오간자 겹침과 윤곽을 살리는 6200K 프런탈 뷰티디시 + 메탈릭 실버-블루 엣지 림라이트."
+        },
+        "movement": {
+            "en": "Exact frontal symmetry and crisp angular stops highlighting translucent outer-layer silhouette.",
+            "ko": "반투명 아우터 실루엣이 선명하게 드러나는 정면 대칭과 날카로운 앵귤러 스톱."
+        },
+        "avoid": {
+            "en": "Avoid warm golden fill or romantic blush that clashes with liquid-mercury monochrome coolness.",
+            "ko": "리퀴드 머큐리 쿨 모노크롬 무드와 어긋나는 웜 골든 필이나 따뜻한 블러셔 회피."
+        },
+    },
+    {
+        "id": "26",
+        "slug": "ochre_travertine",
+        "title": "Ochre Travertine",
+        "gender_presentation": "menswear",
+        "age_band": "core_25_35",
+        "frame_tag": "resort",
+        "division_key": "resort",
+        "casting_category": "Menswear Contemporary Resort & Location",
+        "height_cm": 185,
+        "mst_range": [5, 6],
+        "stops": ["#221F1A", "#5E513F", "#9E896B", "#CFB997", "#F2E7D3"],
+        "effect_seed": "unbleached travertine raw linen",
+        "fabric_family": "woven_linen",
+        "profile": "dark->light",
+        "sample_frame": {"en": "Menswear Balanced Lookbook · EU 48 / US 38 / KR 100", "ko": "남성 밸런스 룩북 · EU 48 / US 38 / KR 100"},
+        "body": "Athletic-lean 185 cm menswear lookbook build with relaxed shoulder slope suited to soft-tailored unlined linen",
+        "skin": "MST 5–6, warm golden olive-bronze retaining authentic outdoor skin texture and light natural sun warmth",
+        "face": "Strong Mediterranean / Middle Eastern features, tousled dark espresso wavy hair, light natural stubble, warm steady dark brown eyes",
+        "texture_translation": "Unbleached travertine-sand raw linen blazer over open-collar cream cotton knit polo, pleated espresso-stone linen trousers, and minimal brown leather sandals",
+        "lighting_hmu": {
+            "en": "Clean 5200K open-shade daylight raking diagonally across raw linen weave and architectural travertine columns; matte invisible grooming.",
+            "ko": "생리넨 직조와 트래버틴 석재 기둥을 사선으로 비추는 5200K 오픈 셰이드 자연광; 티 나지 않는 매트 그루밍."
+        },
+        "movement": {
+            "en": "Easy Mediterranean resort stride with relaxed shoulders and approachable editorial warmth.",
+            "ko": "힘을 뺀 어깨선과 자연스러운 지중해 리조트 무드의 여유로운 보폭."
+        },
+        "avoid": {
+            "en": "Avoid heavy studio specular gloss or stiff commercial grins that break understated natural linen ease.",
+            "ko": "자연스러운 생리넨 무드를 깨뜨리는 과한 스튜디오 광택이나 경직된 포즈 회피."
+        },
+    },
+    {
+        "id": "27",
+        "slug": "cobalt_lacquer",
+        "title": "Cobalt Lacquer",
+        "gender_presentation": "nonbinary",
+        "age_band": "core_25_35",
+        "frame_tag": "avant",
+        "division_key": "avant",
+        "casting_category": "Non-Binary High-Chroma Cover & Couture",
+        "height_cm": 179,
+        "mst_range": [9, 10],
+        "stops": ["#070B1E", "#132B7A", "#2B5CE0", "#8FB3F5", "#E8EFFA"],
+        "effect_seed": "electric cobalt lacquered satin",
+        "fabric_family": "lacquered_satin",
+        "profile": "dark->light",
+        "sample_frame": {"en": "Non-Binary Sculpted Tailored · EU 36–46 / S–M Frame", "ko": "논바이너리 테일러드 · EU 36–46 / S–M 프레임"},
+        "body": "Commanding statuesque 179 cm androgynous editorial build with sharp tailored shoulder proportion",
+        "skin": "MST 9–10, luminous rich-to-deepest ebony creating high-voltage jewel contrast against electric Yves-Klein cobalt",
+        "face": "Razor-sharp sculpted cheekbones, closely shaved buzz cut, intense calm dark eyes, bare skin with controlled glass-satin cheek highlight",
+        "texture_translation": "Electric cobalt-blue lacquered satin peak-lapel blazer layered over midnight-navy mock-neck, tailored navy trousers, and glossy black square-toe boots",
+        "lighting_hmu": {
+            "en": "5400K high-precision parabolic key + subtle warm neutral bounce (MST 9–10 ash-prevention safeguard) paired with flagged midnight-to-cobalt radial backdrop spot.",
+            "ko": "MST 9–10 회색 백탁 방지용 웜 뉴트럴 바운스를 동반한 5400K 파라볼릭 키 + 코발트 라디얼 배경 스포트."
+        },
+        "movement": {
+            "en": "Direct magnetic cover poise with razor-clean vertical stance and commanding stillness.",
+            "ko": "강렬한 코발트 실루엣을 중심에 세우는 정면 커버 포즈와 압도적 정지감."
+        },
+        "avoid": {
+            "en": "Avoid uncontrolled blue spill onto skin shadows or cool white front bounce that turns MST 9–10 cool-ashy.",
+            "ko": "피부 암부에 파란 누광이 번지거나 MST 9–10이 차갑게 바래는 화이트 전면 바운스 회피."
+        },
+    },
+    {
+        "id": "28",
+        "slug": "celadon_mist",
+        "title": "Celadon Mist",
+        "gender_presentation": "menswear",
+        "age_band": "emerging_18_25",
+        "frame_tag": "runway",
+        "division_key": "runway",
+        "casting_category": "Menswear Minimalist Luxury (Seoul Atelier)",
+        "height_cm": 186,
+        "mst_range": [3, 4],
+        "stops": ["#1B2623", "#455C55", "#839B91", "#C1CFC7", "#EAEEEA"],
+        "effect_seed": "celadon matte wool gabardine",
+        "fabric_family": "matte_wool",
+        "profile": "dark->light",
+        "sample_frame": {"en": "Menswear Linear Emerging · EU 46–48 / US 36–38 / KR 95–100", "ko": "남성 리니어 뉴페이스 · EU 46–48 / US 36–38 / KR 95–100"},
+        "body": "Elongated linear 186 cm emerging menswear runway build with clean narrow collarbones and fluid coat drape",
+        "skin": "MST 3–4, clear neutral-warm East Asian ivory in refined natural semi-matte finish",
+        "face": "Refined sculpted jawline, calm monolid almond eyes, straight natural brows, neat softly parted ink-black hair",
+        "texture_translation": "Architectural celadon jade-gray matte wool gabardine overcoat over sage-stone ribbed mock-neck knit, wide deep-pine wool trousers, and matte black derbies",
+        "lighting_hmu": {
+            "en": "5600K diffused north-window architectural skylight with subtle low-angle floor shadow stripe; minimal transparent matte skin prep.",
+            "ko": "은은한 바닥 사선 빛을 남기는 5600K 북창 디퓨전 스카이라이트; 투명한 내추럴 세미매트 피부 프렙."
+        },
+        "movement": {
+            "en": "Calm minimalist lookbook poise with hands tucked cleanly into wide trouser pockets and composed direct gaze.",
+            "ko": "와이드 트라우저 포켓에 자연스럽게 손을 넣은 미니멀 룩북 스탠스와 절제된 시선."
+        },
+        "avoid": {
+            "en": "Avoid warm orange gels or glossy bronzer that disrupt muted Goryeo-celadon chroma restraint.",
+            "ko": "차분한 고려청자 톤의 절제미를 깨는 웜 오렌지 젤이나 광택 브론저 회피."
+        },
+    },
+    {
+        "id": "29",
+        "slug": "oxblood_velvet",
+        "title": "Oxblood Velvet",
+        "gender_presentation": "nonbinary",
+        "age_band": "core_25_35",
+        "frame_tag": "curve",
+        "division_key": "avant",
+        "casting_category": "Non-Binary Sculptural Curve Couture",
+        "height_cm": 177,
+        "mst_range": [4, 5],
+        "stops": ["#1A080C", "#4F1420", "#8C2837", "#C97B80", "#EDD7D4"],
+        "effect_seed": "crushed oxblood silk velvet",
+        "fabric_family": "heavy_boucle",
+        "profile": "dark->light",
+        "sample_frame": {"en": "Non-Binary Sculptural Curve · EU 42–50 / L–XL Frame", "ko": "논바이너리 커브 꾸뛰르 · EU 42–50 / L–XL 프레임"},
+        "body": "Broad sculptural curvilinear L–XL 177 cm couture frame giving opulent crushed silk velvet and long tie-neck silk commanding drape",
+        "skin": "MST 4–5, warm golden-olive in velvety satin finish bridging deep oxblood and dusty blush seamlessly",
+        "face": "Expressive androgynous Latinx / Mediterranean bone structure, strong natural brows, deep hazel-brown eyes, rose-oxblood stained lips, swept dark mahogany waves",
+        "texture_translation": "Opulent draped oxblood crushed silk velvet long structured coat over dusty-blush elongated tie-neck silk shirt, wide oxblood wool trousers, and matte black heeled boots",
+        "lighting_hmu": {
+            "en": "5:1 directional Rembrandt key (4800K) grazing crushed velvet pile to reveal rich burgundy highlights against shadow folds.",
+            "ko": "크러시드 벨벳의 기모결에서 깊은 버건디 하이라이트를 끌어내는 5:1 디렉셔널 렘브란트 키(4800K)."
+        },
+        "movement": {
+            "en": "Slow dramatic couture presence letting silk ribbon panels and heavy velvet lapels frame the center line.",
+            "ko": "실크 타이와 묵직한 벨벳 라펠이 중심축을 감싸도록 연출하는 느리고 극적인 꾸뛰르 포즈."
+        },
+        "avoid": {
+            "en": "Avoid flat frontal flash that turns crushed velvet pile into featureless matte black.",
+            "ko": "크러시드 벨벳의 입체 광택을 평면 검정으로 죽이는 정면 플랫 플래시 회피."
+        },
+    },
+    {
+        "id": "30",
+        "slug": "saffron_linen",
+        "title": "Saffron Linen",
+        "gender_presentation": "womenswear",
+        "age_band": "mature_40_60",
+        "frame_tag": "mature",
+        "division_key": "resort",
+        "casting_category": "Mature Heritage Luxury & Resort (52–60)",
+        "height_cm": 173,
+        "mst_range": [8, 8],
+        "stops": ["#211509", "#6B4311", "#C78A1E", "#E8C164", "#F7E8C3"],
+        "effect_seed": "pleated burnished saffron raw linen",
+        "fabric_family": "woven_linen",
+        "profile": "dark->light",
+        "sample_frame": {"en": "Mature Resort Luxury · EU 38–40 / US 6–8 / KR 66", "ko": "머추어 리조트 럭셔리 · EU 38–40 / US 6–8 / KR 66"},
+        "body": "Regal poised mature 173 cm campaign build carrying pleated ombre raw silk-linen and flowing wide espresso silk trousers with grace",
+        "skin": "MST 8, rich luminous warm espresso-umber with authentic natural expression lines and radiant golden-satin warmth",
+        "face": "Dignified radiant features aged 54–59, sculpted salt-and-pepper natural crown twists, serene warm dark eyes, satin bronze-rose lips, minimal sculptural gold hoops",
+        "texture_translation": "Architectural burnished-saffron-to-ivory pleated raw silk-linen tunic coat over deep espresso draped silk top, flowing wide espresso trousers, and bronze-tan flat leather sandals",
+        "lighting_hmu": {
+            "en": "3800K golden-hour directional key + warm champagne reflector bounce celebrating MST 8 golden luminosity and authentic mature texture (zero ash cast).",
+            "ko": "MST 8의 따뜻한 골든 광채와 자연스러운 시니어 피부결을 살리는 3800K 골든아워 키 + 웜 샴페인 반사판(백탁 방지)."
+        },
+        "movement": {
+            "en": "Warm regal campaign presence with effortless upright poise and serene natural eye engagement.",
+            "ko": "품격 있는 리조트 럭셔리 캠페인에 어울리는 당당하고 온화한 시선과 자연스러운 직립 포즈."
+        },
+        "avoid": {
+            "en": "Avoid cool white fill lights or heavy matte powders that dull MST 8 radiance against burnished saffron gold.",
+            "ko": "사프란 골드 옆에서 MST 8 피부의 빛을 죽이는 차가운 화이트 필과 두꺼운 매트 파우더 회피."
+        },
+    },
+]
+
 REFERENCES = [
     "Del Bino, S., & Bernerd, F. (2013). Variations in skin colour and the biological consequences of ultraviolet radiation exposure. British Journal of Dermatology, 169(Suppl. 3), 33–40. https://doi.org/10.1111/bjd.12529",
     "Elliot, A. J., & Maier, M. A. (2014). Color psychology: Effects of perceiving color on psychological functioning in humans. Annual Review of Psychology, 65(1), 95–120. https://doi.org/10.1146/annurev-psych-010213-115035",
@@ -487,7 +822,8 @@ def main() -> None:
             "title": m["title"],
             "pack": "seed-womenswear-20",
             "gender_presentation": "womenswear",
-            "age_band": "core-20s-30s",
+            "age_band": "core_25_35",
+            "frame_tag": "curve" if mid == "16" else ("petite" if mid == "14" else meta["division_key"]),
             "division_key": meta["division_key"],
             "casting_category": m["casting_category"],
             "height_cm": m["height_cm"],
@@ -509,9 +845,64 @@ def main() -> None:
             "fullbody_img": f"assets/atlas/fullbody/{mid}_{m['slug']}_full.jpg",
         })
 
+    for ex in EXPANSION_10:
+        eid = ex["id"]
+        stop_labs = [hex_to_lab(h) for h in ex["stops"]]
+        Ls = [s["L"] for s in stop_labs]
+        Cs = [s["C"] for s in stop_labs]
+        bs = [s["b"] for s in stop_labs]
+        computed_cielab = {
+            "dL": round(max(Ls) - min(Ls), 1),
+            "L_min": round(min(Ls), 1),
+            "L_max": round(max(Ls), 1),
+            "L_avg": round(sum(Ls) / len(Ls), 1),
+            "C_avg": round(sum(Cs) / len(Cs), 1),
+            "C_max": round(max(Cs), 1),
+            "b_avg": round(sum(bs) / len(bs), 1),
+            "b_span": round(max(bs) - min(bs), 1),
+            "stops_lab": stop_labs,
+            "profile": ex["profile"],
+        }
+        archetypes.append({
+            "id": eid,
+            "slug": ex["slug"],
+            "title": ex["title"],
+            "pack": "atelier-expansion-10",
+            "gender_presentation": ex["gender_presentation"],
+            "age_band": ex["age_band"],
+            "frame_tag": ex["frame_tag"],
+            "division_key": ex["division_key"],
+            "casting_category": ex["casting_category"],
+            "height_cm": ex["height_cm"],
+            "height_imperial": cm_to_ft_in(ex["height_cm"]),
+            "sample_frame": ex["sample_frame"],
+            "mst_range": ex["mst_range"],
+            "stops": ex["stops"],
+            "effect_seed": ex["effect_seed"],
+            "fabric_family": ex["fabric_family"],
+            "cielab": computed_cielab,
+            "body": ex["body"],
+            "skin": ex["skin"],
+            "face": ex["face"],
+            "texture_translation": ex["texture_translation"],
+            "lighting_hmu": ex["lighting_hmu"],
+            "movement": ex["movement"],
+            "avoid": ex["avoid"],
+            "portrait_img": f"assets/atlas/portraits/{eid}_{ex['slug']}.jpg",
+            "fullbody_img": f"assets/atlas/fullbody/{eid}_{ex['slug']}_full.jpg",
+        })
+
+    # Verify complete MST 1-10 coverage across the 30-archetype atlas
+    covered_mst = set()
+    for a in archetypes:
+        for lv in range(a["mst_range"][0], a["mst_range"][1] + 1):
+            covered_mst.add(lv)
+    assert covered_mst == set(range(1, 11)), f"Incomplete MST 1-10 coverage: {sorted(covered_mst)}"
+
     atlas = {
-        "schema_version": "2.0.0",
+        "schema_version": "2.1.0",
         "project": "Chroma Casting Atelier",
+        "packs": ["seed-womenswear-20", "atelier-expansion-10"],
         "seed_credit": {
             "archive_repo": "https://github.com/hobby-programmer-5000/textured-gradient-models",
             "original_inspiration": "Damir Sokolovsky (@heydamir), '20 textured gradients for your next project' (X, Dec 2, 2026)",
@@ -527,7 +918,7 @@ def main() -> None:
     }
 
     OUT_ATLAS.write_text(json.dumps(atlas, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Wrote {OUT_ATLAS} ({len(archetypes)} seed archetypes, {len(mst_scale)} MST reference tones, {len(REFERENCES)} refs)")
+    print(f"Wrote {OUT_ATLAS} ({len(archetypes)} archetypes, MST coverage: {sorted(covered_mst)}, {len(REFERENCES)} refs)")
 
 
 if __name__ == "__main__":

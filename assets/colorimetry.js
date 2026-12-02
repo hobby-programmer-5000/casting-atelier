@@ -538,14 +538,26 @@ export function evaluateMstBands(metrics, mstScale) {
 }
 
 /**
- * Rank nearest Seed Visual Archetypes by perceptual CIELAB feature distance + sorted-stop CIEDE2000.
+ * Rank nearest Visual Archetypes by perceptual CIELAB feature distance + sorted-stop CIEDE2000.
+ * When matchScope === "division", filters pool to selected genderKey (with gentle age preference)
+ * so Menswear / Non-Binary / Mature selections surface relevant editorial plates immediately.
  */
-export function matchNearestArchetypes(metrics, archetypes, topN = 3) {
+export function matchNearestArchetypes(
+  metrics,
+  archetypes,
+  topN = 3,
+  { matchScope = "division", genderKey = "womenswear", ageKey = "core_25_35" } = {}
+) {
+  let pool = archetypes;
+  if (matchScope === "division") {
+    const filtered = archetypes.filter((a) => a.gender_presentation === genderKey);
+    if (filtered.length >= topN) pool = filtered;
+  }
+
   const inputSorted = [...metrics.stops_lab].sort((u, v) => u.L - v.L);
-  const results = archetypes.map((arch) => {
+  const results = pool.map((arch) => {
     const a = arch.cielab;
     const archSorted = [...a.stops_lab].sort((u, v) => u.L - v.L);
-    // Align 5 stops (resample if input has <5 stops)
     let stopDE = 0;
     for (let i = 0; i < 5; i++) {
       const idx = Math.min(inputSorted.length - 1, Math.round((i / 4) * (inputSorted.length - 1)));
@@ -560,7 +572,11 @@ export function matchNearestArchetypes(metrics, archetypes, topN = 3) {
       Math.abs(metrics.b_avg - a.b_avg) * 0.45 +
       Math.abs(metrics.b_span - a.b_span) * 0.18;
 
-    const totalDist = stopDE * 0.65 + featDist * 0.35;
+    let totalDist = stopDE * 0.65 + featDist * 0.35;
+    // Gentle soft affinity bonus when CD explicitly targets Mature 40-60+
+    if (ageKey === "mature_40_60" && arch.age_band === "mature_40_60") {
+      totalDist = Math.max(0, totalDist - 6.5);
+    }
     const similarity = Math.max(12, Math.min(99, Math.round(100 * Math.exp(-totalDist / 38))));
     return { archetype: arch, distance: +totalDist.toFixed(1), similarity };
   });
@@ -579,12 +595,13 @@ export function computeCastingSpec({
   genderKey = "womenswear",
   ageKey = "core_25_35",
   frameKey = "runway_tall",
+  matchScope = "division",
   mstScale,
   archetypes
 }) {
   const metrics = analyzePalette(stops);
   const mstEval = evaluateMstBands(metrics, mstScale);
-  const matches = matchNearestArchetypes(metrics, archetypes, 3);
+  const matches = matchNearestArchetypes(metrics, archetypes, 3, { matchScope, genderKey, ageKey });
   const fabric = FABRIC_PROFILES[fabricKey] || FABRIC_PROFILES.matte_wool;
   const lighting = LIGHTING_MOODS[lightingKey] || LIGHTING_MOODS.editorial_strobe;
   const frame = FRAME_SPECS[frameKey] || FRAME_SPECS.runway_tall;
